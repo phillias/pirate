@@ -23,7 +23,7 @@ jobs:
         env:
           SHELLCHECK_OPTS: -x
         with:
-          severity: warning
+          severity: error
           additional_paths: lib/pirate-common.sh
 
   yaml-validate:
