@@ -415,7 +415,7 @@ services:
     labels:
     - proxy.openbooks.port=80
     - proxy.openbooks.homepage.category=pirate
-    - "proxy.openbooks.middlewares.forward_auth=route: tinyauth\n    auth_endpoint: /api/auth/traefik"
+    - "proxy.openbooks.middlewares.forward_auth={route: tinyauth, auth_endpoint: /api/auth/traefik}"
     logging:
       driver: journald
     restart: unless-stopped
