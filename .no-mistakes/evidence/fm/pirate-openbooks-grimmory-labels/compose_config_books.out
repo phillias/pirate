@@ -1,0 +1,260 @@
+name: 01m9gyswzqjpfz6v6n1wy8sgpv
+services:
+  abr:
+    profiles:
+      - books
+    restart: unless-stopped
+    container_name: abr
+    environment:
+      PGID: ""
+      PUID: ""
+      TZ: ""
+    image: markbeep/audiobookrequest:latest
+    labels:
+      proxy.abr.homepage.category: pirate
+    logging:
+      driver: journald
+    networks:
+      default: null
+    volumes:
+      - type: bind
+        source: {run-worktree}/ABR/config
+        target: /config
+        bind: {}
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 8000
+        published: "8837"
+        protocol: tcp
+  abs:
+    profiles:
+      - books
+    restart: unless-stopped
+    container_name: abs
+    environment:
+      PGID: ""
+      PUID: ""
+      TZ: ""
+    image: ghcr.io/advplyr/audiobookshelf:latest
+    labels:
+      proxy.abs.homepage.category: pirate
+    logging:
+      driver: journald
+    networks:
+      default: null
+    volumes:
+      - type: bind
+        source: {run-worktree}/mnt
+        target: /mnt
+        bind: {}
+      - type: bind
+        source: {run-worktree}/ABS/config
+        target: /config
+        bind: {}
+      - type: bind
+        source: {run-worktree}/ABS/metadata
+        target: /metadata
+        bind: {}
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 80
+        published: "13377"
+        protocol: tcp
+  grimmory:
+    profiles:
+      - all
+      - books
+    deploy:
+      resources:
+        limits:
+          cpus: 2
+          memory: "1073741824"
+          pids: 512
+    restart: unless-stopped
+    container_name: grimmory
+    command:
+      - 'set -e; [ -f /run/secrets/secrets.env ] && . /run/secrets/secrets.env ||
+        { echo ''ERROR: secrets.env not found or unreadable'' >&2; exit 1; }; : $${DATABASE_USERNAME:?DATABASE_USERNAME
+        not set} $${DATABASE_PASSWORD:?DATABASE_PASSWORD not set}; exec /usr/local/bin/entrypoint.sh
+        java --enable-native-access=ALL-UNNAMED --enable-preview -jar /app/app.jar'
+    entrypoint:
+      - /bin/sh
+      - -c
+    environment:
+      API_DOCS_ENABLED: "false"
+      DATABASE_URL: jdbc:mariadb://host.docker.internal:3306/grimmory
+      DISK_TYPE: local
+      GROUP_ID: "1000"
+      TZ: UTC
+      USER_ID: "1000"
+    extra_hosts:
+      - host.docker.internal=host-gateway
+    image: grimmory/grimmory:v3.5.0@sha256:bf6fe21c6e247597f7869664a440b5a34242e2d2940575cae39c17bfaa66dc0b
+    labels:
+      proxy.grimmory.homepage.category: pirate
+      proxy.grimmory.port: "6760"
+    networks:
+      default: null
+    volumes:
+      - type: bind
+        source: {run-worktree}/grimmory/secrets.env
+        target: /run/secrets/secrets.env
+        read_only: true
+        bind: {}
+      - type: bind
+        source: {run-worktree}/grimmory
+        target: /app/data
+        bind: {}
+      - type: bind
+        source: {run-worktree}/shared/books
+        target: /books
+        bind: {}
+      - type: bind
+        source: {run-worktree}/shared
+        target: /shared
+        bind:
+          propagation: rshared
+      - type: bind
+        source: {run-worktree}/shared/bookdrop
+        target: /bookdrop
+        bind: {}
+      - type: bind
+        source: {run-worktree}/shared/torbox
+        target: /torbox
+        bind: {}
+      - type: bind
+        source: ~/docker/flexget/gdrive-phillias
+        target: /gdrive-phillias
+        read_only: true
+        bind:
+          propagation: rslave
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - wget -q -O - http://localhost:6060/actuator/health
+      timeout: 10s
+      interval: 30s
+      retries: 10
+      start_period: 2m0s
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 6060
+        published: "6760"
+        protocol: tcp
+  openbooks:
+    profiles:
+      - books
+    restart: unless-stopped
+    container_name: openbooks
+    command:
+      - --persist
+      - --name
+      - OpenBooks
+    environment:
+      PGID: ""
+      PUID: ""
+      TZ: ""
+    image: evanbuss/openbooks:latest
+    labels:
+      proxy.openbooks.homepage.category: pirate
+      proxy.openbooks.middlewares.forward_auth: '{route: tinyauth, auth_endpoint:
+        /api/auth/traefik}'
+      proxy.openbooks.port: "80"
+    logging:
+      driver: journald
+    networks:
+      default: null
+    volumes:
+      - type: bind
+        source: {run-worktree}/bookdrop
+        target: /books
+        bind:
+          propagation: rshared
+  shelfmark:
+    profiles:
+      - books
+    restart: unless-stopped
+    container_name: shelfmark
+    environment:
+      GOOGLEBOOKS_ENABLED: "true"
+      OPENLIBRARY_ENABLED: "true"
+      PGID: ""
+      PUID: ""
+      TZ: ""
+      USE_CF_BYPASS: "true"
+    image: ghcr.io/calibrain/shelfmark:latest
+    labels:
+      proxy.shelfmark.homepage.category: pirate
+    logging:
+      driver: journald
+    networks:
+      default: null
+    volumes:
+      - type: volume
+        source: shelfmark-secrets
+        target: /config
+        volume: {}
+      - type: bind
+        source: {run-worktree}/bookdrop
+        target: /books
+        bind:
+          propagation: rshared
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 8084
+        published: "8084"
+        protocol: tcp
+  storyteller:
+    profiles:
+      - books
+    deploy:
+      resources:
+        limits:
+          cpus: 1
+          memory: "536870912"
+          pids: 512
+    restart: unless-stopped
+    container_name: storyteller
+    command:
+      - . /run/secrets/secrets.env && exec entrypoint.sh node --enable-source-maps
+        server.js
+    entrypoint:
+      - /bin/sh
+      - -c
+    environment:
+      PGID: ""
+      PUID: ""
+      TZ: ""
+    image: registry.gitlab.com/storyteller-platform/storyteller:latest
+    labels:
+      proxy.storyteller.homepage.category: pirate
+    logging:
+      driver: journald
+    networks:
+      default: null
+    volumes:
+      - type: bind
+        source: {run-worktree}/storyteller/secrets.env
+        target: /run/secrets/secrets.env
+        read_only: true
+        bind: {}
+      - type: bind
+        source: {run-worktree}/storyteller
+        target: /data
+        bind: {}
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 8001
+        published: "8002"
+        protocol: tcp
+networks:
+  default:
+    name: 01m9gyswzqjpfz6v6n1wy8sgpv_default
+volumes:
+  shelfmark-secrets:
+    name: 01m9gyswzqjpfz6v6n1wy8sgpv_shelfmark-secrets

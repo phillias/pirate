@@ -1,0 +1,24 @@
+{
+  "OLD_base": {
+    "label_string": "proxy.openbooks.middlewares.forward_auth=route: tinyauth\n    auth_endpoint: /api/auth/traefik",
+    "value_repr": "'route: tinyauth\\n    auth_endpoint: /api/auth/traefik'",
+    "parsed_ok": false,
+    "parse_error": "mapping values are not allowed here\n  in \"<unicode string>\", line 2, column 18:\n        auth_endpoint: /api/auth/traefik\n                     ^"
+  },
+  "NEW_target": {
+    "label_string": "proxy.openbooks.middlewares.forward_auth={route: tinyauth, auth_endpoint: /api/auth/traefik}",
+    "value_repr": "'{route: tinyauth, auth_endpoint: /api/auth/traefik}'",
+    "parsed_ok": true,
+    "parsed": {
+      "route": "tinyauth",
+      "auth_endpoint": "/api/auth/traefik"
+    },
+    "is_mapping": true,
+    "keys": [
+      "auth_endpoint",
+      "route"
+    ],
+    "route": "tinyauth",
+    "auth_endpoint": "/api/auth/traefik"
+  }
+}
