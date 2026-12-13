@@ -10,9 +10,10 @@
 #   proxy through PROXY_SERVER over pirate_default (NOT network_mode: service:).
 #   decypharr re-serves the shared/torbox FUSE mount at start, so consumers of
 #   /torbox (grimmory) must start after it.
-#   grimmory depends on the selfhost stack's MariaDB (host.docker.internal:3306)
-#   — a cross-stack dependency that cannot be expressed with depends_on; see
-#   AGENTS.md §7 and §2.
+#   grimmory depends on the selfhost stack's MariaDB
+#   (${GRIMMORY_DB_HOST:-host.docker.internal}:3306) — a cross-stack dependency
+#   that cannot be expressed with depends_on; see AGENTS.md §7 and §2.
+#   Leave GRIMMORY_DB_HOST unset to keep today's host.docker.internal target.
 #
 # Port policy: every published port binds to 127.0.0.1 so services are
 # reachable only from the host (godoxy reverse proxy, host-network mode) and
@@ -318,6 +319,8 @@ services:
     - 127.0.0.1:8837:8000
     logging:
       driver: journald
+    env_file:
+    - path: ./ABR/secrets.env
     environment:
     - PUID=${PUID}
     - PGID=${PGID}
@@ -347,10 +350,12 @@ services:
     restart: unless-stopped
   grimmory:
     # Cross-stack dependency: the `grimmory` schema lives in the selfhost stack's
-    # MariaDB (host.docker.internal:3306) — NOT in this compose project, so it
-    # cannot be expressed via depends_on. Startup order: selfhost MariaDB must
-    # be up before this stack starts (AGENTS.md §2); if the DB is unreachable
-    # at boot, grimmory crash-loops until it is reachable.
+    # MariaDB — NOT in this compose project, so it cannot be expressed via
+    # depends_on. Startup order: selfhost MariaDB must be up before this stack
+    # starts (AGENTS.md §2); if the DB is unreachable at boot, grimmory
+    # crash-loops until it is reachable. Host defaults to host.docker.internal
+    # (GRIMMORY_DB_HOST) so a later mirror can retarget the DSN without a
+    # compose edit; the default must stay the current node-local address.
     # DB credentials arrive via the bind-mounted secrets.env (rendered from
     # .env: DATABASE_USERNAME / DATABASE_PASSWORD — see templates/grimmory).
     image: grimmory/grimmory:v3.5.0@sha256:bf6fe21c6e247597f7869664a440b5a34242e2d2940575cae39c17bfaa66dc0b
@@ -369,7 +374,7 @@ services:
     - USER_ID=${PUID:-1000}
     - GROUP_ID=${PGID:-1000}
     - TZ=${TZ:-UTC}
-    - DATABASE_URL=jdbc:mariadb://host.docker.internal:3306/grimmory
+    - DATABASE_URL=jdbc:mariadb://${GRIMMORY_DB_HOST:-host.docker.internal}:3306/grimmory
     - API_DOCS_ENABLED=false
     - DISK_TYPE=local
     labels:
@@ -384,7 +389,7 @@ services:
     - ./shared/:/shared:rshared
     - ./shared/bookdrop:/bookdrop
     - ./shared/torbox:/torbox
-    - /home/ubuntu/docker/flexget/gdrive-phillias:/gdrive-phillias:ro,rslave
+    - ${GDRIVE_PHILLIAS_PATH:-/home/ubuntu/docker/flexget/gdrive-phillias}:/gdrive-phillias:ro,rslave
     deploy:
       resources:
         limits:
@@ -411,12 +416,12 @@ services:
     profiles:
     - books
     labels:
+    - proxy.openbooks.port=80
     - proxy.openbooks.homepage.category=pirate
+    - "proxy.openbooks.middlewares.forward_auth={route: tinyauth, auth_endpoint: /api/auth/traefik}"
     logging:
       driver: journald
     restart: unless-stopped
-    ports:
-    - 127.0.0.1:18080:80
     volumes:
     - ./bookdrop:/books:rshared
     command: --persist --name OpenBooks
