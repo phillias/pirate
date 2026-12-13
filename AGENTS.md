@@ -27,7 +27,7 @@ the summary; those skills are authoritative.
 
 ## 2. Stack management essentials
 
-- Compose profiles: `all`, `stremio`, `arrs`, `proxy`, `books`.
+- Compose profiles: `all`, `stremio`, `arrs`, `proxy`, `books`, `disabled`.
 - Secrets: all stack secrets live in the phillias BWS project (keyed
   `PIRATE_<ENVVAR>`, bare prefix — no per-server suffix). `setup.sh`
   fetches them at render time, overlays onto any `.env` values (vault
