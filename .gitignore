@@ -84,3 +84,13 @@ AIOS/data/instance-id
 restic-backup.log
 # phase-2 prep secret archives (tarballs of env/DB exports)
 .volume-exports/
+
+# --- Fleet-sync unblocking (2026-12-13): remaining live service runtime state ---
+# AIOS: grab-torrent cache + rotated config backups
+AIOS/data/cache/
+AIOS/aiostreams-config-*.json
+# Jackett + Prowlarr: ASP.NET data-protection keys (credential material)
+Jackett/DataProtection/
+prowlarr/data/asp/
+# decypharr: rendered auth credentials under templates/
+templates/decypharr/auth.json
