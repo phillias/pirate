@@ -312,7 +312,7 @@ services:
     image: markbeep/audiobookrequest:latest
     container_name: abr
     profiles:
-    - books
+    - disabled
     labels:
     - proxy.abr.homepage.category=pirate
     ports:
@@ -332,7 +332,7 @@ services:
     image: ghcr.io/advplyr/audiobookshelf:latest
     container_name: abs
     profiles:
-    - books
+    - disabled
     labels:
     - proxy.abs.homepage.category=pirate
     logging:
@@ -433,7 +433,7 @@ services:
     image: registry.gitlab.com/storyteller-platform/storyteller:latest
     container_name: storyteller
     profiles:
-    - books
+    - disabled
     labels:
     - proxy.storyteller.homepage.category=pirate
     depends_on: {}
@@ -464,7 +464,7 @@ services:
     image: ghcr.io/calibrain/shelfmark:latest
     container_name: shelfmark
     profiles:
-    - books
+    - disabled
     labels:
     - proxy.shelfmark.homepage.category=pirate
     logging:
