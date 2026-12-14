@@ -313,6 +313,7 @@ services:
     container_name: abr
     profiles:
     - books
+    - disabled
     labels:
     - proxy.abr.homepage.category=pirate
     ports:
@@ -333,6 +334,7 @@ services:
     container_name: abs
     profiles:
     - books
+    - disabled
     labels:
     - proxy.abs.homepage.category=pirate
     logging:
@@ -434,6 +436,7 @@ services:
     container_name: storyteller
     profiles:
     - books
+    - disabled
     labels:
     - proxy.storyteller.homepage.category=pirate
     depends_on: {}
@@ -465,6 +468,7 @@ services:
     container_name: shelfmark
     profiles:
     - books
+    - disabled
     labels:
     - proxy.shelfmark.homepage.category=pirate
     logging:
