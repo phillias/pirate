@@ -934,11 +934,11 @@ print_credential_handoff() {
         JACKETT_OMDB_KEY)
           echo "  PIRATE_$varname — from OMDB API (https://www.omdbapi.com/apikey.aspx)" ;;
         AIOS_GDRIVE_CLIENT_SECRET)
-          echo "  PIRATE_$varname — from Google Cloud Console (OAuth client secret)" ;;
+          echo "  PIRATE_$varname — from Google Cloud Console (OAuth client secret); enter it in the AIOStreams dashboard (not env)" ;;
         AIOS_TMDB_ACCESS_TOKEN|AIOS_TMDB_API_KEY)
-          echo "  PIRATE_$varname — from TMDB API settings (https://www.themoviedb.org/settings/api)" ;;
+          echo "  PIRATE_$varname — from TMDB API settings (https://www.themoviedb.org/settings/api); enter it in the AIOStreams dashboard (not env)" ;;
         AIOS_TVDB_API_KEY)
-          echo "  PIRATE_$varname — from TVDB API (https://thetvdb.com/api-information)" ;;
+          echo "  PIRATE_$varname — from TVDB API (https://thetvdb.com/api-information); enter it in the AIOStreams dashboard (not env)" ;;
         RESTIC_REPOSITORY|AWS_ACCESS_KEY_ID|AWS_SECRET_ACCESS_KEY)
           echo "  PIRATE_$varname — for restic backups (S3/OCI-compatible)" ;;
         WARP_OWN_PUBLIC_KEY|WARP_REGISTRATION_ID|WARP_ACCOUNT_ID|WARP_ACCOUNT_LICENSE)

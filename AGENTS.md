@@ -33,8 +33,9 @@ the summary; those skills are authoritative.
   fetches them at render time, overlays onto any `.env` values (vault
   wins), then renders all config files via `envsubst` from
   `templates/`. The old locket/bws-init path (`shelfmark-init`) is
-  removed. Warp registration state lives in the gitignored `./warp`
-  bind mount.
+  removed. Exception: per-node shared-DB URIs use the fleet
+  `SELFHOST_<SVC>_*__<node>` convention (see §9). Warp registration
+  state lives in the gitignored `./warp` bind mount.
 - Startup order: run `./setup.sh` first (renders all configs from BWS);
   then selfhost MariaDB before grimmory (cross-stack, see §7);
   `proton`/`warp` before their chain variants.
@@ -214,6 +215,20 @@ manual checklist with a guided, optionally automated flow:
   hosts with a different rclone mount path to override it.
 
 Run `./greenfield.sh --help` for all options.
+
+## 9. aios: bootstrap-only env, shared Neon Postgres
+
+- AIOStreams ≥2.30 reads only bootstrap vars (compose `aios.environment`,
+  secrets via `.env`). Runtime settings, built-in API keys included, live in
+  its DB and are edited at `/dashboard/settings`. Pinning one via env locks
+  the field read-only, so never re-add them. There is no `AIOS.env` anymore.
+- Primary and oci1 both run `AIOS_DATABASE_DRIVER=postgres` (cut over
+  2026-12-15): setup.sh pulls `SELFHOST_AIOS_{DATABASE_URI,REDIS_URI}__<node>`
+  (Neon `silent-mode-17660115` db `aios`; Aiven free Valkey `aios-valkey`).
+  `SECRET_KEY` must be identical on every node and must never change.
+- node-postgres can't do `sslrootcert=system`; setup rewrites it to the
+  image CA bundle. Runbook, rollback and the SQLite→PG copy tool:
+  `docs/aios-shared-pg.md`, `scripts/aios-sqlite-to-pg.py`.
 
 ## Maintaining this file
 

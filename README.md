@@ -86,6 +86,11 @@ only latest movies garyc and glidg are not origin sourced from MDBList and added
 |https://trakt.tv/users/hdlists/lists/latest-streaming-service-tv-shows?sort=added,asc | https://mdblist.com/lists/hdlists/latest-streaming-service-tv-shows-wfmq8r8kyk |
 |https://trakt.tv/users/hdlists/lists/latest-tv-shows?sort=added,asc | https://mdblist.com/lists/hdlists/latest-tv-shows |
 
+## Self-hosted AIOStreams (aios.phillias.cc)
+Runs mirrored on primary + oci1 against a shared Neon Postgres + Valkey cache;
+env holds only bootstrap vars and everything else is configured in the
+dashboard. See [docs/aios-shared-pg.md](docs/aios-shared-pg.md).
+
 ## Public Aiostreams Instances
 | Manifest URLs | Limitations |
 |:-------------------------------|:------------|
