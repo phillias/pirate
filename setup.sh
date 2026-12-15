@@ -59,15 +59,15 @@ BWS_ONLY_VARS=(
   STORYTELLER_SECRET_KEY
   AIOS_SECRET_KEY
   AIOS_ADDON_PASSWORD
-  AIOS_GDRIVE_CLIENT_SECRET
-  AIOS_TMDB_ACCESS_TOKEN
-  AIOS_TMDB_API_KEY
-  AIOS_TVDB_API_KEY
   RESTIC_REPOSITORY
   RESTIC_PASSWORD
   AWS_ACCESS_KEY_ID
   AWS_SECRET_ACCESS_KEY
 )
+
+# Compose interpolates these from .env, so they are always written (vault
+# values included) and are exempt from the BWS-only plaintext check below.
+COMPOSE_ENV_VARS="COMPOSE_PROJECT_NAME PUID PGID TZ DATABASE_USERNAME DATABASE_PASSWORD SHADOWSOCKS_PASSWORD WIREGUARD_PRIVATE_KEY HTTP_CONTROL_SERVER_AUTH GDRIVE_PHILLIAS_PATH AIOS_SECRET_KEY AIOS_ADDON_PASSWORD AIOS_DATABASE_DRIVER AIOS_DATABASE_URI AIOS_REDIS_URI"
 
 decode_dotenv_double() {
   local input="$1" output="" i c next
@@ -375,6 +375,7 @@ check_bws_only_vars() {
   local found=0 var
   for var in "${BWS_ONLY_VARS[@]}"; do
     [[ "$BWS_APPLIED" == *" $var "* ]] || continue
+    [[ " $COMPOSE_ENV_VARS " == *" $var "* ]] && continue
     if [ -f .env ] && grep -Eq "^${var}=[\"']?[^\"'[:space:]\$]" .env 2>/dev/null; then
       echo "   ⚠️  ${var} is vault-sourced but still in .env — strip it"
       found=$((found + 1))
@@ -386,6 +387,85 @@ check_bws_only_vars() {
   fi
 }
 check_bws_only_vars
+
+# ── AIOStreams database: sqlite (default) or shared Neon Postgres ───────────
+# AIOS_DATABASE_DRIVER=postgres (plain config in .env) reads this node's
+# SELFHOST_AIOS_DATABASE_URI__<node> and SELFHOST_AIOS_REDIS_URI__<node> from
+# BWS — the fleet per-server key convention shared with the selfhost overlay;
+# <node> is $FLEET_NODE, else `hostname -s`. Both are re-derived on every run,
+# so a stale .env copy can never shadow the vault or survive a switch back to
+# sqlite. Every node sharing the DB must also share AIOS_SECRET_KEY.
+AIOS_DSN_SUFFIX="channel_binding=require sslmode=verify-full sslrootcert=system ssl_min_protocol_version=TLSv1.3"
+resolve_aios_database() {
+  AIOS_DATABASE_DRIVER="${AIOS_DATABASE_DRIVER:-sqlite}"
+  case "$AIOS_DATABASE_DRIVER" in
+    sqlite)
+      AIOS_DATABASE_URI="sqlite://./data/db.sqlite"
+      AIOS_REDIS_URI=""
+      ;;
+    postgres)
+      local node="${FLEET_NODE:-$(hostname -s)}" secrets dsn redis
+      if ! command -v bws >/dev/null 2>&1 || ! command -v jq >/dev/null 2>&1 || [ ! -r "$BWS_TOKEN_FILE" ]; then
+        echo "❌ AIOS_DATABASE_DRIVER=postgres needs bws, jq and a readable $BWS_TOKEN_FILE"
+        exit 1
+      fi
+      if ! secrets="$(bws_run secret list "$BWS_PROJECT_ID" -o json 2>/dev/null)"; then
+        echo "❌ BWS fetch failed; cannot resolve the aios Postgres DSN"
+        exit 1
+      fi
+      dsn="$(jq -r --arg k "SELFHOST_AIOS_DATABASE_URI__$node" '.[] | select(.key == $k) | .value' <<< "$secrets")"
+      redis="$(jq -r --arg k "SELFHOST_AIOS_REDIS_URI__$node" '.[] | select(.key == $k) | .value' <<< "$secrets")"
+      if [ -z "$dsn" ] || [ -z "$redis" ]; then
+        echo "❌ AIOS_DATABASE_DRIVER=postgres but SELFHOST_AIOS_DATABASE_URI__$node or SELFHOST_AIOS_REDIS_URI__$node is missing in BWS"
+        exit 1
+      fi
+      # node-postgres reads sslrootcert as a file path (no libpq `system`
+      # keyword), so point it at the CA bundle inside the aios image. It also
+      # ignores channel_binding and ssl_min_protocol_version; they are still
+      # required here so the stored DSN keeps the fleet shape.
+      AIOS_DATABASE_URI="$(AIOS_PG_DSN="$dsn" AIOS_DSN_SUFFIX="$AIOS_DSN_SUFFIX" python3 - <<'PY'
+import os
+import sys
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+
+def fail(msg):
+    print(f"❌ SELFHOST_AIOS_DATABASE_URI: {msg}", file=sys.stderr)
+    sys.exit(1)
+
+url = urlsplit(os.environ["AIOS_PG_DSN"])
+if url.scheme not in ("postgres", "postgresql"):
+    fail("not a postgres:// or postgresql:// URL")
+if not (url.hostname and url.username and url.password and url.path.strip("/")):
+    fail("host, user, password and database are all required")
+if "-pooler" in url.hostname:
+    fail("use the direct compute endpoint, not -pooler (aios keeps its own pool and migration advisory lock)")
+query = dict(parse_qsl(url.query))
+for pair in os.environ["AIOS_DSN_SUFFIX"].split():
+    key, want = pair.split("=", 1)
+    if query.get(key) != want:
+        fail(f"{key} must be exactly {want}")
+query["sslrootcert"] = "/etc/ssl/certs/ca-certificates.crt"
+print(urlunsplit(url._replace(query=urlencode(query))))
+PY
+)" || exit 1
+      case "$redis" in
+        rediss://*:*@*) ;;
+        *) echo "❌ SELFHOST_AIOS_REDIS_URI__$node must be a rediss:// (TLS) URL with credentials"; exit 1 ;;
+      esac
+      case "$AIOS_DATABASE_URI$redis" in
+        *[[:space:]]*) echo "❌ aios DSN or Redis URI contains whitespace"; exit 1 ;;
+      esac
+      AIOS_REDIS_URI="$redis"
+      ;;
+    *)
+      echo "❌ AIOS_DATABASE_DRIVER must be sqlite or postgres (got '$AIOS_DATABASE_DRIVER')"
+      exit 1
+      ;;
+  esac
+  export AIOS_DATABASE_DRIVER AIOS_DATABASE_URI AIOS_REDIS_URI
+  echo "   → aios database: $AIOS_DATABASE_DRIVER"
+}
+resolve_aios_database
 
 [[ "${COMPOSE_PROJECT_NAME:-}" == '${COMPOSE_PROJECT_NAME}' ]] && unset COMPOSE_PROJECT_NAME
 if [ -z "${COMPOSE_PROJECT_NAME:-}" ]; then
@@ -403,15 +483,52 @@ else
   SHELFMARK_VOLUME=""
 fi
 
-REQUIRED_VARS="PUID PGID TZ DATABASE_USERNAME DATABASE_PASSWORD SHADOWSOCKS_PASSWORD WIREGUARD_PRIVATE_KEY HTTP_CONTROL_SERVER_AUTH SHELFMARK_FLASK_SECRET SHELFMARK_ADMIN_USERNAME SHELFMARK_ADMIN_PASSWORD QBITTORRENT_USERNAME QBITTORRENT_PASSWORD TORBOX_API_KEY NZBNOOB_API_KEY SCENENZBS_API_KEY MIATRIX_API_KEY JACKETT_API_KEY NZBHYDRA2_API_KEY PROWLARR_API_KEY JACKETT_ADMIN_USERNAME JACKETT_ADMIN_PASSWORD JACKETT_INSTANCE_ID JACKETT_OMDB_KEY PROWLARR_ADMIN_USERNAME PROWLARR_ADMIN_PASSWORD NZBHYDRA2_ADMIN_USERNAME NZBHYDRA2_ADMIN_PASSWORD AUDIOBOOKREQUEST_ADMIN_USERNAME AUDIOBOOKREQUEST_ADMIN_PASSWORD AUDIOBOOKSHELF_ADMIN_USERNAME AUDIOBOOKSHELF_ADMIN_PASSWORD GRIMMORY_ADMIN_USERNAME GRIMMORY_ADMIN_PASSWORD CAPTAIN_EMAIL CAPTAIN_NAME STORYTELLER_ADMIN_USERNAME STORYTELLER_ADMIN_PASSWORD WARP_OWN_PUBLIC_KEY WARP_REGISTRATION_ID WARP_ACCOUNT_ID WARP_ACCOUNT_LICENSE STORYTELLER_SECRET_KEY AIOS_SECRET_KEY AIOS_ADDON_PASSWORD AIOS_GDRIVE_CLIENT_SECRET AIOS_TMDB_ACCESS_TOKEN AIOS_TMDB_API_KEY AIOS_TVDB_API_KEY RESTIC_REPOSITORY RESTIC_PASSWORD AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY"
+REQUIRED_VARS="PUID PGID TZ DATABASE_USERNAME DATABASE_PASSWORD SHADOWSOCKS_PASSWORD WIREGUARD_PRIVATE_KEY HTTP_CONTROL_SERVER_AUTH SHELFMARK_FLASK_SECRET SHELFMARK_ADMIN_USERNAME SHELFMARK_ADMIN_PASSWORD QBITTORRENT_USERNAME QBITTORRENT_PASSWORD TORBOX_API_KEY NZBNOOB_API_KEY SCENENZBS_API_KEY MIATRIX_API_KEY JACKETT_API_KEY NZBHYDRA2_API_KEY PROWLARR_API_KEY JACKETT_ADMIN_USERNAME JACKETT_ADMIN_PASSWORD JACKETT_INSTANCE_ID JACKETT_OMDB_KEY PROWLARR_ADMIN_USERNAME PROWLARR_ADMIN_PASSWORD NZBHYDRA2_ADMIN_USERNAME NZBHYDRA2_ADMIN_PASSWORD AUDIOBOOKREQUEST_ADMIN_USERNAME AUDIOBOOKREQUEST_ADMIN_PASSWORD AUDIOBOOKSHELF_ADMIN_USERNAME AUDIOBOOKSHELF_ADMIN_PASSWORD GRIMMORY_ADMIN_USERNAME GRIMMORY_ADMIN_PASSWORD CAPTAIN_EMAIL CAPTAIN_NAME STORYTELLER_ADMIN_USERNAME STORYTELLER_ADMIN_PASSWORD WARP_OWN_PUBLIC_KEY WARP_REGISTRATION_ID WARP_ACCOUNT_ID WARP_ACCOUNT_LICENSE STORYTELLER_SECRET_KEY AIOS_SECRET_KEY AIOS_ADDON_PASSWORD RESTIC_REPOSITORY RESTIC_PASSWORD AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY"
 MISSING_VARS="$(missing_vars "$REQUIRED_VARS")"
 retained_config_ready() {
-  [ -s .env ] && [ -s decypharr/data/config.json ] && [ -s prowlarr/config/config.xml ] && [ -s jackett/config/Jackett/ServerConfig.json ] && [ -s nzbhydra2/config/nzbhydra.yml ] && [ -s warp/conf.json ] && [ -s ABR/secrets.env ] && [ -s grimmory/secrets.env ] && [ -s storyteller/secrets.env ] && [ -s AIOS.env ] && [ -s .restic-env ] && docker run --rm -v "$SHELFMARK_VOLUME:/config:ro" alpine:latest sh -c 'test -s /config/.flask_secret && test -s /config/plugins/security.json && test -s /config/plugins/prowlarr_clients.json' >/dev/null
+  [ -s .env ] && [ -s decypharr/data/config.json ] && [ -s prowlarr/config/config.xml ] && [ -s jackett/config/Jackett/ServerConfig.json ] && [ -s nzbhydra2/config/nzbhydra.yml ] && [ -s warp/conf.json ] && [ -s ABR/secrets.env ] && [ -s grimmory/secrets.env ] && [ -s storyteller/secrets.env ] && [ -s .restic-env ] && docker run --rm -v "$SHELFMARK_VOLUME:/config:ro" alpine:latest sh -c 'test -s /config/.flask_secret && test -s /config/plugins/security.json && test -s /config/plugins/prowlarr_clients.json' >/dev/null
+}
+
+# Compose reads these from .env at `up` time, so keep them current even when
+# the app configs are retained: upsert each set COMPOSE_ENV_VARS entry in place
+# (same escaping as envsubst_dotenv) and leave every other line untouched.
+refresh_compose_env() {
+  local tmp
+  tmp="$(mktemp .env.tmp.XXXXXX)"
+  python3 - .env "$tmp" $COMPOSE_ENV_VARS <<'PY'
+import os
+import re
+import sys
+
+src, out, names = sys.argv[1], sys.argv[2], sys.argv[3:]
+lines = open(src).read().splitlines()
+
+
+def enc(value):
+    return '"' + value.replace("\\", "\\\\").replace('"', '\\"').replace("$", "$$") + '"'
+
+
+seen = set()
+for i, line in enumerate(lines):
+    m = re.match(r"([A-Za-z_][A-Za-z0-9_]*)=", line)
+    if m and m.group(1) in names and m.group(1) in os.environ:
+        lines[i] = f"{m.group(1)}={enc(os.environ[m.group(1)])}"
+        seen.add(m.group(1))
+for name in names:
+    if name not in seen and os.environ.get(name):
+        lines.append(f"{name}={enc(os.environ[name])}")
+with open(out, "w") as fh:
+    fh.write("\n".join(lines) + "\n")
+PY
+  chmod 600 "$tmp"
+  mv "$tmp" .env
+  echo "   → .env (compose-interpolated vars refreshed)"
 }
 
 if [ -n "$MISSING_VARS" ]; then
   if [ -n "$SHELFMARK_VOLUME" ] && retained_config_ready; then
     echo "   ⚠️  Keeping existing generated configuration; missing:$MISSING_VARS"
+    refresh_compose_env
     exit 0
   fi
   echo "❌ Cannot render complete configuration; missing:$MISSING_VARS"
@@ -425,8 +542,6 @@ fi
 
 if [ -f .env.template ]; then
   GDRIVE_PHILLIAS_PATH="${GDRIVE_PHILLIAS_PATH:-}"
-  # Compose interpolates these from .env, so they are always written.
-  COMPOSE_ENV_VARS="COMPOSE_PROJECT_NAME PUID PGID TZ DATABASE_USERNAME DATABASE_PASSWORD SHADOWSOCKS_PASSWORD WIREGUARD_PRIVATE_KEY HTTP_CONTROL_SERVER_AUTH GDRIVE_PHILLIAS_PATH"
   # Every other template var is rendered too, so plaintext (non-BWS) values
   # survive the re-render; vault-sourced ones are blanked to keep them out of .env.
   (
@@ -479,7 +594,6 @@ fi
 render_dotenv templates/audiobookrequest/secrets.env ABR/secrets.env 600 "AUDIOBOOKREQUEST_ADMIN_USERNAME AUDIOBOOKREQUEST_ADMIN_PASSWORD"
 render_shell templates/grimmory/secrets.env grimmory/secrets.env 600 "DATABASE_USERNAME DATABASE_PASSWORD"
 render_shell templates/storyteller/secrets.env storyteller/secrets.env 600 "STORYTELLER_SECRET_KEY"
-render_dotenv templates/aios/AIOS.env AIOS.env 600 "AIOS_SECRET_KEY AIOS_ADDON_PASSWORD AIOS_GDRIVE_CLIENT_SECRET AIOS_TMDB_ACCESS_TOKEN AIOS_TMDB_API_KEY AIOS_TVDB_API_KEY PROWLARR_API_KEY JACKETT_API_KEY NZBHYDRA2_API_KEY TORBOX_API_KEY"
 render_shell templates/restic/restic.env .restic-env 600 "RESTIC_REPOSITORY RESTIC_PASSWORD AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY"
 
 docker run --rm -v "$SHELFMARK_VOLUME:/config" -v "$PWD/$SHELF_STAGE:/src:ro" alpine:latest sh -c 'mkdir -p /config/plugins && cp /src/.flask_secret /config/.flask_secret && cp /src/plugins/security.json /config/plugins/security.json && cp /src/plugins/prowlarr_clients.json /config/plugins/prowlarr_clients.json && chown 1001:998 /config/.flask_secret /config/plugins/security.json /config/plugins/prowlarr_clients.json && chmod 640 /config/.flask_secret /config/plugins/security.json /config/plugins/prowlarr_clients.json'
@@ -491,7 +605,7 @@ check_file() {
   fi
 }
 
-for file in .env "$SHELF_STAGE/.flask_secret" "$SHELF_STAGE/plugins/security.json" "$SHELF_STAGE/plugins/prowlarr_clients.json" decypharr/data/config.json prowlarr/config/config.xml jackett/config/Jackett/ServerConfig.json nzbhydra2/config/nzbhydra.yml warp/conf.json ABR/secrets.env grimmory/secrets.env storyteller/secrets.env AIOS.env .restic-env; do
+for file in .env "$SHELF_STAGE/.flask_secret" "$SHELF_STAGE/plugins/security.json" "$SHELF_STAGE/plugins/prowlarr_clients.json" decypharr/data/config.json prowlarr/config/config.xml jackett/config/Jackett/ServerConfig.json nzbhydra2/config/nzbhydra.yml warp/conf.json ABR/secrets.env grimmory/secrets.env storyteller/secrets.env .restic-env; do
   check_file "$file"
 done
 

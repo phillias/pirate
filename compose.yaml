@@ -37,8 +37,24 @@ services:
     restart: unless-stopped
     logging:
       driver: journald
-    env_file:
-    - AIOS.env
+    # Bootstrap variables only (upstream .env.sample). Every runtime setting
+    # (branding, built-ins, metadata keys, proxy, caching, rate limits) lives
+    # in the AIOStreams database and is edited from the dashboard; setting its
+    # env var here would lock it read-only. setup.sh renders the AIOS_* values
+    # into .env; AIOS_DATABASE_DRIVER=postgres swaps in the shared Neon DSN and
+    # Valkey URI from BWS.
+    environment:
+      BASE_URL: https://aios.phillias.cc
+      PORT: 3000
+      INTERNAL_URL: http://aios:3000
+      SECRET_KEY: ${AIOS_SECRET_KEY}
+      DATABASE_URI: ${AIOS_DATABASE_URI:-sqlite://./data/db.sqlite}
+      DATABASE_POOL_SIZE: 5
+      REDIS_URI: ${AIOS_REDIS_URI:-}
+      SETTINGS_REFRESH_INTERVAL: 30
+      AIOSTREAMS_AUTH: f251ec47-952c-4b57-b2f5-9b181d638017:${AIOS_ADDON_PASSWORD}
+      LOG_LEVEL: info
+      LOG_FORMAT: text
     volumes:
     - ./AIOS/data:/app/data
   decypharr:
