@@ -216,19 +216,19 @@ manual checklist with a guided, optionally automated flow:
 
 Run `./greenfield.sh --help` for all options.
 
-## 9. aios: bootstrap-only env, shared Neon Postgres
+## 9. aios: bootstrap-only env, node-local SQLite
 
 - AIOStreams ≥2.30 reads only bootstrap vars (compose `aios.environment`,
   secrets via `.env`). Runtime settings, built-in API keys included, live in
   its DB and are edited at `/dashboard/settings`. Pinning one via env locks
   the field read-only, so never re-add them. There is no `AIOS.env` anymore.
-- Primary and oci1 both run `AIOS_DATABASE_DRIVER=postgres` (cut over
-  2026-12-15): setup.sh pulls `SELFHOST_AIOS_{DATABASE_URI,REDIS_URI}__<node>`
-  (Neon `silent-mode-17660115` db `aios`; Aiven free Valkey `aios-valkey`).
-  `SECRET_KEY` must be identical on every node and must never change.
-- node-postgres can't do `sslrootcert=system`; setup rewrites it to the
-  image CA bundle. Runbook, rollback and the SQLite→PG copy tool:
-  `docs/aios-shared-pg.md`, `scripts/aios-sqlite-to-pg.py`.
+- Both nodes use the existing `AIOS/data/db.sqlite` bind mount. setup.sh
+  always renders the local SQLite URI; an existing Valkey URI is retained as
+  an optional shared cache. `SECRET_KEY` must be identical on every node and
+  must never change.
+- Neon export/import and the per-node cutover runbook:
+  `docs/aios-local-db.md`, `scripts/aios-pg-to-sqlite.py`. The old SQLite→PG
+  helper remains historical and is not part of normal deployment.
 
 ## Maintaining this file
 
