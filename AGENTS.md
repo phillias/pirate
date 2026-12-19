@@ -14,14 +14,13 @@ the summary; those skills are authoritative.
 ## 1. The CF-challenge lane (current byparr topology)
 
 - Prowlarr and Jackett call a FlareSolverr v1 `/v1` HTTP API on port 8191.
-- Three byparr instances run in the compose: `byparr` (bare),
-  `warpbyparr` (behind the Cloudflare-Warp SOCKS5 proxy), and
-  `protonbyparr` (behind the gluetun Proton VPN gateway). Profiles:
-  `all` + `proxy`.
-- Proxy bases (`proton`, `warp`) must be healthy before their `*byparr`
-  variants start (`depends_on: service_healthy`). The variants reach their
+- Two active byparr instances run in the compose: `byparr` (bare) and
+  `warpbyparr` (behind the Cloudflare-Warp SOCKS5 proxy). Profiles:
+  `all` + `proxy`. (`proton` and `protonbyparr` are retired/frozen under profile `retired`).
+- Proxy base (`warp`) must be healthy before `warpbyparr`
+  starts (`depends_on: service_healthy`). The variant reaches its
   proxy through the `PROXY_SERVER` env var over the shared `pirate_default`
-  network (`http://warp:1080` / `http://proton:8888`) — they are NOT attached
+  network (`http://warp:1080`) — it is NOT attached
   via `network_mode: service:<base>`.
 - Internal port is 8191; the upstream README's 8193 is drift.
 
@@ -38,7 +37,7 @@ the summary; those skills are authoritative.
   state lives in the gitignored `./warp` bind mount.
 - Startup order: run `./setup.sh` first (renders all configs from BWS);
   then selfhost MariaDB before grimmory (cross-stack, see §7);
-  `proton`/`warp` before their chain variants.
+  `warp` before `warpbyparr`.
 - Backups: `db-backup.sh` (SQLite hot copy), `restic-backup.sh` (03:00
   cron; app dirs + volume exports; retention 7d/4w/12m), and
   `restore.sh -a <app> -t <window>` (dry-run with `-n` first).
