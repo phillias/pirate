@@ -10,7 +10,7 @@ operational details.
 docker compose for aiometadata, aiostreams, syncio, jackett, prowlarr, nzbhydra2, grimmory, openbooks, etc.
 mostly relative directory bind mounts; the optional Google Drive mount can use an external host path via `GDRIVE_PHILLIAS_PATH`
 
-cloudflare and proton vpn's.  Flaresolverr/Byparr for cloudflare human checks.
+Cloudflare WARP VPN (Proton VPN retired/frozen under profile `retired`). Byparr for cloudflare human checks.
 
 # Architecture
 
@@ -18,7 +18,7 @@ cloudflare and proton vpn's.  Flaresolverr/Byparr for cloudflare human checks.
 
 The stack is organized into three layers:
 - **Clients**: Stremio/AIOStreams for streaming, Prowlarr/Jackett/NZBHydra2 for indexing, book apps (Grimmory, OpenBooks) for reading
-- **Infrastructure**: Proton (Gluetun) and Cloudflare WARP for VPN/tunneling, Decypharr for debrid resolution, shared volumes for cross-container access
+- **Infrastructure**: Cloudflare WARP for VPN/tunneling (Proton VPN retired/frozen under profile `retired`), Decypharr for debrid resolution, shared volumes for cross-container access
 - **Libraries**: Audiobookshelf, Shelfmark, Storyteller (parked in `disabled` profile)
 
 Data flows from clients through indexers, gets routed via VPN tunnels to debrid services, and delivers content to Stremio or disk-mounted libraries.
@@ -162,10 +162,8 @@ torrent indexer managers
 
 # Proxies
 ## Cloudflare Warp on http://warp:1080
-## Proton VPN via gluetun http proxy on http://proton:8888
-## Flaresolverr
-3 instances
-1. straight from the host on http://flaresolverr:8191
-2. tunneled through warp on http://flarewarp:8192
-3. tunneled through proton on http://flareproton:8192?
-## Byparr hardened high performance fork of flaresolverr on http://byparr:8193
+## Proton VPN (retired/frozen) via gluetun http proxy on http://proton:8888
+## Byparr
+- `byparr` (bare) on http://byparr:8191
+- `warpbyparr` (tunneled through Cloudflare WARP SOCKS5 proxy) on http://warpbyparr:8191
+- `protonbyparr` (retired/frozen under profile `retired`)
