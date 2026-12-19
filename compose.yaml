@@ -5,9 +5,11 @@
 # deliberate PRs, not floating `:latest` pulls.
 #
 # Startup order:
-#   proton / warp (proxy bases) must be healthy before their *byparr variants
+#   warp (the active proxy base) must be healthy before warpbyparr
 #   (enforced via depends_on: service_healthy); the byparr variants reach their
 #   proxy through PROXY_SERVER over pirate_default (NOT network_mode: service:).
+#   Proton and protonbyparr are retained below under the retired profile for
+#   possible revival, but are not part of the normal stack.
 #   decypharr re-serves the shared/torbox FUSE mount at start, so consumers of
 #   /torbox (grimmory) must start after it.
 #   grimmory depends on the selfhost stack's MariaDB
@@ -18,8 +20,8 @@
 # Port policy: every published port binds to 127.0.0.1 so services are
 # reachable only from the host (godoxy reverse proxy, host-network mode) and
 # never directly from the LAN. Inter-stack consumers (aios → warp:1080,
-# warpbyparr → warp:1080, protonbyparr → proton:8888) use the internal
-# pirate_default network and are unaffected by the host bind address.
+# warpbyparr → warp:1080, retired protonbyparr → proton:8888) use the
+# internal pirate_default network and are unaffected by the host bind address.
 services:
   aios:
     image: ghcr.io/viren070/aiostreams:latest@sha256:439465bb8eeebd40046efd8c96441512e55bb920604ba2431cea14be64bb6798
@@ -213,8 +215,10 @@ services:
   proton:
     container_name: proton
     image: qmcgaw/gluetun:latest@sha256:2733bb22b27e3efa7a9f2cef9057ec12791b8b225793fcd3dbfd0508404dfc25
+    # Retired per captain on 2026-12-19. Keep the definition and ./proton
+    # bind mount for a possible revival, but never start it by default.
     profiles:
-    - proxy
+    - retired
     cap_add:
     - NET_ADMIN
     sysctls:
@@ -304,8 +308,10 @@ services:
   protonbyparr:
     image: ghcr.io/thephaseless/byparr:latest@sha256:874f719518f617d03a60e03411fc5d090647e1a877041e81f8dc965927c7deb6
     container_name: protonbyparr
+    # Retired per captain on 2026-12-19. Keep the definition for a possible
+    # revival, but never start it by default.
     profiles:
-    - proxy
+    - retired
     labels:
     - proxy.protonbyparr.homepage.category=pirate
     restart: unless-stopped
