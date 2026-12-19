@@ -388,8 +388,13 @@ check_bws_only_vars() {
 }
 check_bws_only_vars
 
-# ── AIOStreams database: sqlite (default) or shared Neon Postgres ───────────
-# AIOS_DATABASE_DRIVER=postgres (plain config in .env) reads this node's
+# ── AIOStreams database: node-local SQLite ─────────────────────────────────
+# AIOStreams is intentionally local again. Keep the old Postgres branch below
+# only as a guarded historical compatibility path; this resolver always emits
+# SQLite so a stale rendered .env cannot send a node back to Neon.
+# The existing AIOS_REDIS_URI is retained: Valkey is not Neon and remains a
+# useful shared cache when present.
+# Legacy AIOS_DATABASE_DRIVER=postgres used to read this node's
 # SELFHOST_AIOS_DATABASE_URI__<node> and SELFHOST_AIOS_REDIS_URI__<node> from
 # BWS — the fleet per-server key convention shared with the selfhost overlay;
 # <node> is $FLEET_NODE, else `hostname -s`. Both are re-derived on every run,
@@ -397,11 +402,11 @@ check_bws_only_vars
 # sqlite. Every node sharing the DB must also share AIOS_SECRET_KEY.
 AIOS_DSN_SUFFIX="channel_binding=require sslmode=verify-full sslrootcert=system ssl_min_protocol_version=TLSv1.3"
 resolve_aios_database() {
-  AIOS_DATABASE_DRIVER="${AIOS_DATABASE_DRIVER:-sqlite}"
+  AIOS_DATABASE_DRIVER=sqlite
   case "$AIOS_DATABASE_DRIVER" in
     sqlite)
       AIOS_DATABASE_URI="sqlite://./data/db.sqlite"
-      AIOS_REDIS_URI=""
+      AIOS_REDIS_URI="${AIOS_REDIS_URI:-}"
       ;;
     postgres)
       local node="${FLEET_NODE:-$(hostname -s)}" secrets dsn redis

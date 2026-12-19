@@ -41,8 +41,8 @@ services:
     # (branding, built-ins, metadata keys, proxy, caching, rate limits) lives
     # in the AIOStreams database and is edited from the dashboard; setting its
     # env var here would lock it read-only. setup.sh renders the AIOS_* values
-    # into .env; AIOS_DATABASE_DRIVER=postgres swaps in the shared Neon DSN and
-    # Valkey URI from BWS.
+    # into .env; the database is intentionally node-local SQLite. If a Valkey
+    # URI is already rendered, it remains available as a shared cache.
     environment:
       BASE_URL: https://aios.phillias.cc
       PORT: 3000
