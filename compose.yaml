@@ -214,7 +214,6 @@ services:
     container_name: proton
     image: qmcgaw/gluetun:latest@sha256:2733bb22b27e3efa7a9f2cef9057ec12791b8b225793fcd3dbfd0508404dfc25
     profiles:
-    - all
     - proxy
     cap_add:
     - NET_ADMIN
@@ -306,7 +305,6 @@ services:
     image: ghcr.io/thephaseless/byparr:latest@sha256:874f719518f617d03a60e03411fc5d090647e1a877041e81f8dc965927c7deb6
     container_name: protonbyparr
     profiles:
-    - all
     - proxy
     labels:
     - proxy.protonbyparr.homepage.category=pirate
