@@ -1,0 +1,9 @@
+byparr
+grimmory
+jackett
+nzbhydra2
+warp
+warpbyparr
+aios
+decypharr
+prowlarr
