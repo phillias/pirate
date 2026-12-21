@@ -1,0 +1,10 @@
+# Template only: the real rclone.conf carries OAuth tokens and must never be
+# committed. Provision the live file at config/rclone/rclone.conf with the
+# gdrive-phillias remote credentials before first start.
+[gdrive-phillias]
+type = drive
+client_id = <client_id>
+client_secret = <client_secret>
+scope = drive
+token = <oauth token json>
+team_drive =

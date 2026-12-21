@@ -1,0 +1,115 @@
+---
+services:
+  flexget-init:
+    image: us-chicago-1.ocir.io/axh7zpa5qpqc/bws-init:latest
+    container_name: flexget-init
+    restart: "no"
+    environment:
+      BWS_PROJECT_ID: ${BWS_PROJECT_ID}
+      BWS_SECRET_PREFIXES: "BWS_FG"
+      BWS_KEY_MAPPING: "BWS_FG_WEBUI_PASSWORD:FG_WEBUI_PASSWORD"
+      BWS_SECRET_NAMES: "FG_WEBUI_PASSWORD"
+      CONFIG_TEMPLATE_DIR: /run/config-templates
+      CONFIG_OUTPUT_DIR: /run/config-output
+    volumes:
+      - .:/run/config-templates:ro
+      - flexget-secrets:/run/config-output
+      - ~/.config/bwsh:/root/.config/bwsh:ro
+      - ~/.cache/bwsh:/root/.cache/bwsh:rw
+    networks: []
+
+  flexget-rclone:
+    image: rclone/rclone:latest
+    container_name: flexget-rclone
+    restart: unless-stopped
+    command: >
+      mount gdrive-phillias: /mnt/gdrive-phillias
+      --allow-other
+      --allow-non-empty
+      --vfs-cache-mode writes
+      --vfs-cache-max-age 72h
+      --vfs-write-back 30s
+      --dir-cache-time 5m
+      --poll-interval 1m0s
+      --uid ${PUID}
+      --gid ${PGID}
+      --umask 002
+      --log-level info
+      --log-file /config/rclone/rclone.log
+      --rc
+      --rc-addr 127.0.0.1:5572
+      --rc-no-auth
+    environment:
+      TZ: ${TZ}
+    volumes:
+      - ./config/rclone:/config/rclone
+      - rclone-cache:/cache
+      - ./gdrive-phillias:/mnt/gdrive-phillias:shared
+    cap_add:
+      - SYS_ADMIN
+    security_opt:
+      - apparmor:unconfined
+    devices:
+      - /dev/fuse:/dev/fuse
+    healthcheck:
+      test: ["CMD-SHELL", "rclone rc --rc-addr 127.0.0.1:5572 core/stats 2>/dev/null || mountpoint -q /mnt/gdrive-phillias"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+  flexget:
+    image: lscr.io/linuxserver/flexget:latest
+    container_name: flexget
+    restart: unless-stopped
+    ports:
+      - "5050:5050"
+    entrypoint: ["/opt/init/scripts/secrets-entrypoint.sh", "flexget"]
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+      FG_LOG_LEVEL: info
+      FG_LOG_FILE: /config/flexget.log
+      FG_CONFIG_FILE: /config/.flexget/config.yml
+    volumes:
+      - flexget-secrets:/run/config-secrets:ro
+      - flexget-config:/config
+      - ./gdrive-phillias:/data/gdrive-phillias
+    depends_on:
+      flexget-init:
+        condition: service_completed_successfully
+      flexget-rclone:
+        condition: service_healthy
+
+  flexget-feed:
+    image: cgr.dev/chainguard/nginx:latest
+    container_name: flexget-feed
+    restart: unless-stopped
+    ports:
+      - "80"
+    volumes:
+      - ./gdrive-phillias:/usr/share/nginx/html:ro
+      - ./config/nginx/default.conf:/etc/nginx/conf.d/nginx.default.conf:ro
+    depends_on:
+      flexget-rclone:
+        condition: service_healthy
+    networks:
+      - frontnet
+    labels:
+      proxy.flexget-feed.port: 80
+      proxy.flexget-feed.healthcheck.disable: true
+      proxy.flexget-feed: |
+        port: 80
+        homepage:
+          show: false
+
+networks:
+  frontnet:
+    external: true
+    name: selfhost_frontnet
+
+volumes:
+  flexget-config:
+  flexget-secrets:
+  rclone-cache:
