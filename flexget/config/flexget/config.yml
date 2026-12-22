@@ -1,0 +1,26 @@
+web_server:
+  bind: 0.0.0.0
+  port: 5050
+  web_ui: yes
+
+tasks:
+  scan-blackhole:
+    filesystem:
+      path: /data/gdrive-phillias/blackhole
+      mask: "*.torrent"
+    accept_all: yes
+    set:
+      url: "{{ url | replace('file:///data/gdrive-phillias/', 'https://flexget-feed.phillias.cc/') }}"
+    make_rss:
+      file: /data/gdrive-phillias/blackhole.rss
+      days: -1
+      items: 100
+      rsslink: https://flexget-feed.phillias.cc/blackhole.rss
+      rsstitle: "Phillias Blackhole"
+      rssdesc: "Torrent files from Google Drive blackhole"
+      title: "{{title}}"
+
+schedules:
+  - tasks: [scan-blackhole]
+    interval:
+      minutes: 15
