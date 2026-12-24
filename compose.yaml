@@ -8,8 +8,9 @@
 #   warp (the active proxy base) must be healthy before warpbyparr
 #   (enforced via depends_on: service_healthy); the byparr variants reach their
 #   proxy through PROXY_SERVER over pirate_default (NOT network_mode: service:).
-#   Proton and protonbyparr are retained below under the retired profile for
-#   possible revival, but are not part of the normal stack.
+#   Proton, protonbyparr, decypharr, grimmory, and openbooks are retained
+#   below under the retired profile for possible revival, but are not part
+#   of the normal stack.
 #   decypharr re-serves the shared/torbox FUSE mount at start, so consumers of
 #   /torbox (grimmory) must start after it.
 #   grimmory depends on the selfhost stack's MariaDB
@@ -62,9 +63,9 @@ services:
   decypharr:
     image: cy01/blackhole:latest@sha256:a65c62a18843ca3dfa73cdee5eecccd3732d98f3ff845ae8338a1caf7060dd1a
     container_name: decypharr
+    # Retired per captain on 2026-12-24. Keep the definition (and bind mounts/volumes) for a possible revival, but never start it by default.
     profiles:
-    - all
-    - arrs
+    - retired
     labels:
     - proxy.decypharr.homepage.category=pirate
     ports:
@@ -382,9 +383,9 @@ services:
     # .env: DATABASE_USERNAME / DATABASE_PASSWORD — see templates/grimmory).
     image: grimmory/grimmory:v3.5.0@sha256:bf6fe21c6e247597f7869664a440b5a34242e2d2940575cae39c17bfaa66dc0b
     container_name: grimmory
+    # Retired per captain on 2026-12-24. Keep the definition (and bind mounts/volumes) for a possible revival, but never start it by default.
     profiles:
-    - all
-    - books
+    - retired
     extra_hosts:
     - host.docker.internal:host-gateway
     entrypoint:
@@ -435,8 +436,9 @@ services:
   openbooks:
     container_name: openbooks
     image: evanbuss/openbooks:latest
+    # Retired per captain on 2026-12-24. Keep the definition (and bind mounts/volumes) for a possible revival, but never start it by default.
     profiles:
-    - books
+    - retired
     labels:
     - proxy.openbooks.port=80
     - proxy.openbooks.homepage.category=pirate
