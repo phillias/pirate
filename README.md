@@ -17,8 +17,8 @@ Cloudflare WARP VPN (Proton VPN retired/frozen under profile `retired`). Byparr 
 ![Pirate Media Suite Architecture](assets/architecture/pirate-media-suite.gif)
 
 The stack is organized into three layers:
-- **Clients**: Stremio/AIOStreams for streaming, Prowlarr/Jackett/NZBHydra2 for indexing, book apps (Grimmory, OpenBooks) for reading
-- **Infrastructure**: Cloudflare WARP for VPN/tunneling (Proton VPN retired/frozen under profile `retired`), Decypharr for debrid resolution, shared volumes for cross-container access
+- **Clients**: Stremio/AIOStreams for streaming, Prowlarr/Jackett/NZBHydra2 for indexing (Grimmory, OpenBooks retired/frozen under profile `retired`)
+- **Infrastructure**: Cloudflare WARP for VPN/tunneling (Proton VPN, Decypharr retired/frozen under profile `retired`), shared volumes for cross-container access
 - **Libraries**: Audiobookshelf, Shelfmark, Storyteller (parked in `disabled` profile)
 
 Data flows from clients through indexers, gets routed via VPN tunnels to debrid services, and delivers content to Stremio or disk-mounted libraries.
@@ -132,7 +132,7 @@ torrent indexer managers
 3. [Nzbhydra2](https://nzbhydra2.phillias.cc/)
 
 # Media Bridge
-[Decypharr](https://decypharr.phillias.cc) is For managing Torbox, rclone mounting to /mnt.  More elegant than Debrid Media Bridge.
+[Decypharr](https://decypharr.phillias.cc) (retired/frozen under profile `retired`) is For managing Torbox, rclone mounting to /mnt.  More elegant than Debrid Media Bridge.
 
 # Audiobooks
 1. [Audiobookrequest](https://abr.phillias.cc/) (disabled) For finding audiobooks, requests handled by prowlarr
@@ -151,7 +151,7 @@ torrent indexer managers
     1. Indexer: Prowlarr
     2. Meta: Hardcover, OpenLibrary, Google Books
     3. Downloader/Destination Dir: Booklore:/bookdrop by login
-3. [Openbooks](https://openbooks.phillias.cc/) For finding ebooks
+3. [Openbooks](https://openbooks.phillias.cc/) (retired/frozen under profile `retired`) For finding ebooks
     1. Indexer:
     2. Meta:
     3. Downloader/Destination Dir:
