@@ -1,0 +1,20 @@
+=== Full Compose Config Validation ===
+Return code: 0
+Config output summary:
+Valid YAML output generated, length: 17749 bytes
+First 15 lines:
+name: 01mam2gf2gv8edfdcsx6qj432q
+services:
+  abr:
+    profiles:
+      - books
+      - disabled
+    restart: unless-stopped
+    container_name: abr
+    environment:
+      ABR_APP__FORCE_LOGIN_TYPE: forms
+      ABR_APP__INIT_ROOT_PASSWORD: ""
+      ABR_APP__INIT_ROOT_USERNAME: ""
+      PGID: ""
+      PUID: ""
+      TZ: ""

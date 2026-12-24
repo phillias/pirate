@@ -1,0 +1,9 @@
+=== Profile: all ===
+Active services (7): ['aios', 'byparr', 'jackett', 'nzbhydra2', 'prowlarr', 'warp', 'warpbyparr']
+OK: No retired services in profile all
+=== Profile: books ===
+Active services (4): ['abr', 'abs', 'shelfmark', 'storyteller']
+OK: No retired services in profile books
+=== Profile: arrs ===
+Active services (3): ['prowlarr', 'jackett', 'nzbhydra2']
+OK: No retired services in profile arrs
