@@ -758,16 +758,52 @@ run_setup() {
   fi
 }
 
+# Services enabled by a compose profile, excluding parked (`disabled`) ones.
+# Compose has no built-in profile exclusion, so list the profile's services
+# and subtract every service that also carries the `disabled` profile.
+# Fail-safe: if either listing cannot be determined, print nothing and fail,
+# so callers abort rather than risk starting parked services.
+enabled_services() {
+  local profile="$1"
+  local all disabled svc
+  all=$(docker compose --profile "$profile" config --services 2>/dev/null) || return 1
+  disabled=$(docker compose --profile disabled config --services 2>/dev/null) || return 1
+  [ -n "$all" ] || return 1
+  if [ -z "$disabled" ]; then
+    printf '%s\n' "$all" | sort
+    return 0
+  fi
+  while IFS= read -r svc; do
+    [ -n "$svc" ] || continue
+    if printf '%s\n' "$disabled" | grep -qxF "$svc"; then
+      continue
+    fi
+    printf '%s\n' "$svc"
+  done <<< "$all" | sort
+}
+
 # ── Step 9: Start stack ────────────────────────────────────────
+# Starts only services that do not carry the `disabled` profile, named
+# explicitly. Parked services (decypharr, grimmory, openbooks, abr, abs,
+# storyteller, shelfmark) keep their grouping profiles for context but are
+# never started by a deploy. setup.sh renders configs only and starts nothing.
 start_stack() {
-  log_step 9 "Start Docker Compose stack (profile: $PROFILE)"
+  log_step 9 "Start Docker Compose stack (profile: $PROFILE, disabled-parked services excluded)"
 
   if [ "$DRY_RUN" = true ]; then
-    log_info "[DRY RUN] Would run: docker compose --profile $PROFILE up -d"
+    log_info "[DRY RUN] Would start enabled services for profile $PROFILE (excluding disabled-parked services)"
     return 0
   fi
 
-  if docker compose --profile "$PROFILE" up -d; then
+  local services=()
+  mapfile -t services < <(enabled_services "$PROFILE")
+  if [ ${#services[@]} -eq 0 ]; then
+    log_error "Could not determine enabled services for profile '$PROFILE' (or all are parked) — aborting rather than risk starting parked services."
+    return 1
+  fi
+
+  log_info "Starting: ${services[*]}"
+  if docker compose --profile "$PROFILE" up -d "${services[@]}"; then
     log_ok "Stack started"
   else
     log_error "Failed to start stack"
@@ -775,16 +811,13 @@ start_stack() {
   fi
 }
 
-# Services enabled by a compose profile, read from compose.yaml itself.
-profile_services() {
-  docker compose --profile "$1" config --services 2>/dev/null | sort
-}
-
 # ── Step 10: Books profile, created but not started ───────────
 # Books-only services are not part of the all profile. On a full deploy,
 # create them without starting them. grimmory is in both profiles and is
 # already running; --no-recreate keeps that container instead of
 # recreating it stopped.
+# No `disabled` filtering is needed here: --no-start never starts anything,
+# so parked books containers are intentionally created stopped.
 create_books_disabled() {
   log_step 10 "Create books profile containers (disabled)"
 
@@ -827,9 +860,9 @@ run_healthchecks() {
   local failed=0 total=0
 
   local services=()
-  mapfile -t services < <(profile_services "$PROFILE")
+  mapfile -t services < <(enabled_services "$PROFILE")
   if [ ${#services[@]} -eq 0 ]; then
-    log_warn "No services found for profile '$PROFILE' in compose.yaml"
+    log_warn "No enabled services found for profile '$PROFILE' in compose.yaml"
   fi
 
   for svc in "${services[@]}"; do

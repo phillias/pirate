@@ -12,7 +12,10 @@
 #   possible revival, but are not part of the normal stack. decypharr, grimmory,
 #   and openbooks keep their functional profiles with an added `disabled` marker
 #   (parked per captain on 2026-12-24) — created but never started by default,
-#   same convention as the other books+disabled services.
+#   same convention as the other books+disabled services. Enforcement is
+#   deterministic: greenfield.sh starts only services that do not carry
+#   `disabled` (fail-safe abort if the list cannot be determined); setup.sh
+#   renders configs only and never starts services.
 #   decypharr re-serves the shared/torbox FUSE mount at start, so consumers of
 #   /torbox (grimmory) must start after it.
 #   grimmory depends on the selfhost stack's MariaDB
