@@ -39,9 +39,7 @@ credential is sourced from the phillias BWS secret
 The source template contains no secret value. The canary is applied with:
 
 ```bash
-chezmoi --config deploy/chezmoi/.chezmoi.toml \
-  --source deploy/chezmoi \
-  --destination /home/ubuntu/firstmate/projects/pirate apply
+chezmoi --source deploy/chezmoi --destination . apply
 ```
 
 After rendering, Prowlarr reloads the Definition and the canary is created
@@ -97,9 +95,8 @@ No application API-key rotation is part of this canary.
 
 ## Guardrails
 
-- Run gitleaks on the branch and compare findings with
-  `data/prowlarr-git-migration/gitleaks-baseline-2026-12-29.json`; historical
-  findings are baseline only, and new findings fail the change.
+- Run gitleaks on the branch and review the report for credential findings;
+  any newly introduced finding fails the change.
 - Never put a BWS value, rendered `config/Definitions` file, shell-expanded
   API payload, or debug response containing credentials in git, PR text, or
   CI artifacts.
