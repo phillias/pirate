@@ -1,0 +1,8 @@
+[
+  {
+    "isWarning": false,
+    "propertyName": "",
+    "errorMessage": "Unable to connect to indexer, check the log above the ValidationFailure for more details. HTTP request failed: [401:Unauthorized] [GET] at [https://www.retrotoon.world/torznab.php?apikey=REDACTED\u0026t=search\u0026limit=1]",
+    "severity": "error"
+  }
+]
