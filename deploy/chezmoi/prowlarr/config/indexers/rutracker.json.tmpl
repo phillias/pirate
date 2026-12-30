@@ -1,0 +1,77 @@
+[
+  {
+    "name": "RuTracker.org",
+    "implementation": "RuTracker",
+    "configContract": "RuTrackerSettings",
+    "enable": true,
+    "priority": 25,
+    "appProfileId": 5,
+    "tags": [],
+    "fields": [
+      {
+        "name": "baseUrl",
+        "value": "https://rutracker.org/"
+      },
+      {
+        "name": "username",
+        "value": "{{ (bitwardenSecrets "81550f33-f1b3-4601-8b79-b52f01813f55").value }}"
+      },
+      {
+        "name": "password",
+        "value": "{{ (bitwardenSecrets "4470cc19-a28b-4c5f-a3fa-b52f01813f98").value }}"
+      },
+      {
+        "name": "russianLetters",
+        "value": false
+      },
+      {
+        "name": "useMagnetLinks",
+        "value": false
+      },
+      {
+        "name": "addRussianToTitle",
+        "value": false
+      },
+      {
+        "name": "moveFirstTagsToEndOfReleaseTitle",
+        "value": false
+      },
+      {
+        "name": "moveAllTagsToEndOfReleaseTitle",
+        "value": false
+      },
+      {
+        "name": "baseSettings.queryLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.grabLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.limitsUnit",
+        "value": 0
+      },
+      {
+        "name": "torrentBaseSettings.appMinimumSeeders",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedRatio",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.packSeedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.preferMagnetUrl",
+        "value": false
+      }
+    ]
+  }
+]

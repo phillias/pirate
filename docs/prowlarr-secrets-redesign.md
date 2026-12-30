@@ -95,6 +95,27 @@ No application API-key rotation is part of this canary.
 
 ## Guardrails
 
+## Greenfield restore
+
+The checked-in registration inventory is split between
+`prowlarr/indexers/public.json` and seven short-lived chezmoi templates under
+`deploy/chezmoi/prowlarr/config/indexers/`. The templates read their provider
+credentials with `bitwardenSecrets`; rendered JSON is mode `0600` and removed
+after bootstrap. The inventory includes the four API-key providers from the
+primary restore plus the account fields for SpeedApp, RuTracker, and the
+RoTorrent API definition, which are also vaulted rather than committed.
+
+After BWS and the normal setup are ready, run:
+
+```bash
+./greenfield.sh --restore-prowlarr
+```
+
+This copies the tracked Prowlarr definitions, starts only the Prowlarr
+container as needed, waits for its API, and creates missing indexers from the
+inventory. It is idempotent by indexer name and reports each failed HTTP
+registration without printing a credential.
+
 - Run gitleaks on the branch and review the report for credential findings;
   any newly introduced finding fails the change.
 - Never put a BWS value, rendered `config/Definitions` file, shell-expanded

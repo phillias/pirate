@@ -1,0 +1,61 @@
+[
+  {
+    "name": "SpeedApp.io",
+    "implementation": "SpeedApp",
+    "configContract": "SpeedAppSettings",
+    "enable": true,
+    "priority": 25,
+    "appProfileId": 5,
+    "tags": [],
+    "fields": [
+      {
+        "name": "baseUrl",
+        "value": "https://speedapp.io/"
+      },
+      {
+        "name": "email",
+        "value": "{{ (bitwardenSecrets "385bde80-b613-4bdc-9000-b52f0181401e").value }}"
+      },
+      {
+        "name": "password",
+        "value": "{{ (bitwardenSecrets "22cce5a9-62fa-4d6e-b93c-b52f01813fd8").value }}"
+      },
+      {
+        "name": "apiKey",
+        "value": "{{ (bitwardenSecrets "cc9023e6-52a3-41ec-920a-b52f017ef20d").value }}"
+      },
+      {
+        "name": "baseSettings.queryLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.grabLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.limitsUnit",
+        "value": 0
+      },
+      {
+        "name": "torrentBaseSettings.appMinimumSeeders",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedRatio",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.packSeedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.preferMagnetUrl",
+        "value": false
+      }
+    ]
+  }
+]

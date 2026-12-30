@@ -1,0 +1,45 @@
+[
+  {
+    "name": "UsenetCrawler",
+    "implementation": "Newznab",
+    "configContract": "NewznabSettings",
+    "enable": true,
+    "priority": 25,
+    "appProfileId": 5,
+    "tags": [],
+    "fields": [
+      {
+        "name": "baseUrl",
+        "value": "https://www.usenet-crawler.com"
+      },
+      {
+        "name": "apiPath",
+        "value": "/api"
+      },
+      {
+        "name": "apiKey",
+        "value": "{{ (bitwardenSecrets "064a2a77-18b7-4c35-81c2-b52f017ef1bc").value }}"
+      },
+      {
+        "name": "additionalParameters",
+        "value": null
+      },
+      {
+        "name": "vipExpiration",
+        "value": ""
+      },
+      {
+        "name": "baseSettings.queryLimit",
+        "value": 50
+      },
+      {
+        "name": "baseSettings.grabLimit",
+        "value": 5
+      },
+      {
+        "name": "baseSettings.limitsUnit",
+        "value": 0
+      }
+    ]
+  }
+]
