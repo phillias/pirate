@@ -273,11 +273,13 @@ render_nzbhydra() {
 # force         — unconditional full-render (original behavior)
 RENDER_MODE="init"
 RESTORE_PROWLARR=false
+RESTORE_JACKETT=false
 for arg in "$@"; do
   case "$arg" in
     --refresh-secrets) RENDER_MODE="refresh-secrets" ;;
     --force) RENDER_MODE="force" ;;
     --restore-prowlarr) RESTORE_PROWLARR=true ;;
+    --restore-jackett) RESTORE_JACKETT=true ;;
   esac
 done
 
@@ -618,4 +620,9 @@ echo "✅ Setup complete ($RENDER_MODE). Ready for: docker compose up -d"
 if [ "$RESTORE_PROWLARR" = true ]; then
   echo "→ Bootstrapping Prowlarr indexers from repository definitions and BWS"
   "$SCRIPT_DIR/scripts/prowlarr-bootstrap.sh"
+fi
+
+if [ "$RESTORE_JACKETT" = true ]; then
+  echo "→ Bootstrapping Jackett indexers from repository definitions and BWS"
+  "$SCRIPT_DIR/scripts/jackett-bootstrap.sh"
 fi
