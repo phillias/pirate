@@ -21,7 +21,7 @@
     "id": "apikey",
     "type": "inputstring",
     "name": "APIKey",
-    "value": "{{ (bitwardenSecrets "de71f2ea-48e8-4b82-abd4-b52f01818808").value }}"
+    "value": {{ (bitwardenSecrets "de71f2ea-48e8-4b82-abd4-b52f01818808").value | toJson }}
   },
   {
     "id": "searchfreeleechonly",
