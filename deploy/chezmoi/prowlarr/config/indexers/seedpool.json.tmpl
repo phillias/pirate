@@ -1,0 +1,81 @@
+[
+  {
+    "name": "seedpool (API)",
+    "implementation": "Cardigann",
+    "configContract": "CardigannSettings",
+    "enable": true,
+    "priority": 25,
+    "appProfileId": 1,
+    "tags": [],
+    "fields": [
+      {
+        "name": "definitionFile",
+        "value": "seedpool-api"
+      },
+      {
+        "name": "baseUrl",
+        "value": "https://seedpool.org/"
+      },
+      {
+        "name": "baseSettings.queryLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.grabLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.limitsUnit",
+        "value": 0
+      },
+      {
+        "name": "torrentBaseSettings.appMinimumSeeders",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedRatio",
+        "value": 1
+      },
+      {
+        "name": "torrentBaseSettings.seedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.packSeedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.preferMagnetUrl",
+        "value": false
+      },
+      {
+        "name": "apikey",
+        "value": "{{ (bitwardenSecrets "c2e5e3a9-3ee8-4bbb-945a-b52f018362e7").value }}"
+      },
+      {
+        "name": "info_key",
+        "value": "Find or Generate a new API Token by accessing your <a href=\"https://seedpool.org/\" target=\"_blank\">seedpool</a> account <i>My Settings</i> page and clicking on the <b>API Key</b> tab."
+      },
+      {
+        "name": "freeleech",
+        "value": true
+      },
+      {
+        "name": "tmdbidonly",
+        "value": true
+      },
+      {
+        "name": "single_file_release_use_filename",
+        "value": true
+      },
+      {
+        "name": "sort",
+        "value": 0
+      },
+      {
+        "name": "type",
+        "value": 1
+      }
+    ]
+  }
+]

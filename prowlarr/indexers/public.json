@@ -1,0 +1,3135 @@
+[
+  {
+    "name": "0Magnet",
+    "implementation": "Cardigann",
+    "configContract": "CardigannSettings",
+    "enable": true,
+    "priority": 25,
+    "appProfileId": 1,
+    "tags": [
+      8
+    ],
+    "fields": [
+      {
+        "name": "definitionFile",
+        "value": "0magnet"
+      },
+      {
+        "name": "baseUrl",
+        "value": null
+      },
+      {
+        "name": "baseSettings.queryLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.grabLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.limitsUnit",
+        "value": 0
+      },
+      {
+        "name": "torrentBaseSettings.appMinimumSeeders",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedRatio",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.packSeedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.preferMagnetUrl",
+        "value": false
+      }
+    ]
+  },
+  {
+    "name": "1337x",
+    "implementation": "Cardigann",
+    "configContract": "CardigannSettings",
+    "enable": true,
+    "priority": 25,
+    "appProfileId": 1,
+    "tags": [
+      8
+    ],
+    "fields": [
+      {
+        "name": "definitionFile",
+        "value": "1337x"
+      },
+      {
+        "name": "baseUrl",
+        "value": null
+      },
+      {
+        "name": "baseSettings.queryLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.grabLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.limitsUnit",
+        "value": 0
+      },
+      {
+        "name": "torrentBaseSettings.appMinimumSeeders",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedRatio",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.packSeedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.preferMagnetUrl",
+        "value": false
+      },
+      {
+        "name": "uploader",
+        "value": ""
+      },
+      {
+        "name": "info_uploader",
+        "value": "You can filter by Uploader by entering a Case Sensitive username, or leave empty to get all results.<br>Note: this is the username of the Uploader and not the Groupname that often show up at the end of 1337x titles, eg -GalaxyRG."
+      },
+      {
+        "name": "info_flaresolverr",
+        "value": "This site may use Cloudflare DDoS Protection, therefore Prowlarr requires <a href=\"https://wiki.servarr.com/prowlarr/faq#can-i-use-flaresolverr-indexers\" target=\"_blank\" rel=\"noreferrer\">FlareSolverr</a> to access it."
+      },
+      {
+        "name": "primarydownloadlink",
+        "value": 1
+      },
+      {
+        "name": "fallbackdownloadlink",
+        "value": 0
+      },
+      {
+        "name": "info_download",
+        "value": "As the iTorrents .torrent download link on this site is known to fail from time to time, we suggest using the magnet link as a fallback. The BTCache and Torrage services are not supported because they require additional user interaction (a captcha for BTCache and a download button on Torrage.)"
+      },
+      {
+        "name": "disablesort",
+        "value": false
+      },
+      {
+        "name": "sort",
+        "value": 2
+      },
+      {
+        "name": "type",
+        "value": 1
+      }
+    ]
+  },
+  {
+    "name": "AniSource",
+    "implementation": "Cardigann",
+    "configContract": "CardigannSettings",
+    "enable": true,
+    "priority": 25,
+    "appProfileId": 1,
+    "tags": [
+      2
+    ],
+    "fields": [
+      {
+        "name": "definitionFile",
+        "value": "anisource"
+      },
+      {
+        "name": "baseUrl",
+        "value": null
+      },
+      {
+        "name": "baseSettings.queryLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.grabLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.limitsUnit",
+        "value": 0
+      },
+      {
+        "name": "torrentBaseSettings.appMinimumSeeders",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedRatio",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.packSeedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.preferMagnetUrl",
+        "value": false
+      },
+      {
+        "name": "info_ipv6",
+        "value": "This site only accepts IPv6 addresses. If you are using IPv4 you will get a DNS Lookup Error OR a Connection Failure."
+      }
+    ]
+  },
+  {
+    "name": "Bangumi Moe",
+    "implementation": "Cardigann",
+    "configContract": "CardigannSettings",
+    "enable": true,
+    "priority": 25,
+    "appProfileId": 1,
+    "tags": [],
+    "fields": [
+      {
+        "name": "definitionFile",
+        "value": "bangumi-moe"
+      },
+      {
+        "name": "baseUrl",
+        "value": null
+      },
+      {
+        "name": "baseSettings.queryLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.grabLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.limitsUnit",
+        "value": 0
+      },
+      {
+        "name": "torrentBaseSettings.appMinimumSeeders",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedRatio",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.packSeedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.preferMagnetUrl",
+        "value": false
+      }
+    ]
+  },
+  {
+    "name": "BitRu",
+    "implementation": "Cardigann",
+    "configContract": "CardigannSettings",
+    "enable": true,
+    "priority": 25,
+    "appProfileId": 1,
+    "tags": [
+      8
+    ],
+    "fields": [
+      {
+        "name": "definitionFile",
+        "value": "bitru"
+      },
+      {
+        "name": "baseUrl",
+        "value": "https://bitru.org/"
+      },
+      {
+        "name": "baseSettings.queryLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.grabLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.limitsUnit",
+        "value": 0
+      },
+      {
+        "name": "torrentBaseSettings.appMinimumSeeders",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedRatio",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.packSeedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.preferMagnetUrl",
+        "value": false
+      },
+      {
+        "name": "stripcyrillic",
+        "value": false
+      },
+      {
+        "name": "addrussiantotitle",
+        "value": false
+      },
+      {
+        "name": "adverts",
+        "value": true
+      },
+      {
+        "name": "sort",
+        "value": 0
+      }
+    ]
+  },
+  {
+    "name": "BitSearch",
+    "implementation": "Cardigann",
+    "configContract": "CardigannSettings",
+    "enable": true,
+    "priority": 25,
+    "appProfileId": 1,
+    "tags": [],
+    "fields": [
+      {
+        "name": "definitionFile",
+        "value": "bitsearch"
+      },
+      {
+        "name": "baseUrl",
+        "value": "https://solidtorrents.eu/"
+      },
+      {
+        "name": "baseSettings.queryLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.grabLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.limitsUnit",
+        "value": 0
+      },
+      {
+        "name": "torrentBaseSettings.appMinimumSeeders",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedRatio",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.packSeedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.preferMagnetUrl",
+        "value": false
+      },
+      {
+        "name": "sort",
+        "value": 0
+      },
+      {
+        "name": "type",
+        "value": 1
+      }
+    ]
+  },
+  {
+    "name": "BlueRoms",
+    "implementation": "Cardigann",
+    "configContract": "CardigannSettings",
+    "enable": true,
+    "priority": 25,
+    "appProfileId": 1,
+    "tags": [],
+    "fields": [
+      {
+        "name": "definitionFile",
+        "value": "blueroms"
+      },
+      {
+        "name": "baseUrl",
+        "value": null
+      },
+      {
+        "name": "baseSettings.queryLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.grabLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.limitsUnit",
+        "value": 0
+      },
+      {
+        "name": "torrentBaseSettings.appMinimumSeeders",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedRatio",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.packSeedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.preferMagnetUrl",
+        "value": false
+      },
+      {
+        "name": "sort",
+        "value": 0
+      },
+      {
+        "name": "type",
+        "value": 1
+      }
+    ]
+  },
+  {
+    "name": "BT.etree",
+    "implementation": "Cardigann",
+    "configContract": "CardigannSettings",
+    "enable": true,
+    "priority": 25,
+    "appProfileId": 1,
+    "tags": [],
+    "fields": [
+      {
+        "name": "definitionFile",
+        "value": "btetree"
+      },
+      {
+        "name": "baseUrl",
+        "value": null
+      },
+      {
+        "name": "baseSettings.queryLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.grabLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.limitsUnit",
+        "value": 0
+      },
+      {
+        "name": "torrentBaseSettings.appMinimumSeeders",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedRatio",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.packSeedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.preferMagnetUrl",
+        "value": false
+      },
+      {
+        "name": "info_flaresolverr",
+        "value": "This site may use Cloudflare DDoS Protection, therefore Prowlarr requires <a href=\"https://wiki.servarr.com/prowlarr/faq#can-i-use-flaresolverr-indexers\" target=\"_blank\" rel=\"noreferrer\">FlareSolverr</a> to access it."
+      },
+      {
+        "name": "sort",
+        "value": 0
+      }
+    ]
+  },
+  {
+    "name": "BTdirectory",
+    "implementation": "Cardigann",
+    "configContract": "CardigannSettings",
+    "enable": true,
+    "priority": 25,
+    "appProfileId": 1,
+    "tags": [
+      8
+    ],
+    "fields": [
+      {
+        "name": "definitionFile",
+        "value": "btdirectory"
+      },
+      {
+        "name": "baseUrl",
+        "value": null
+      },
+      {
+        "name": "baseSettings.queryLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.grabLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.limitsUnit",
+        "value": 0
+      },
+      {
+        "name": "torrentBaseSettings.appMinimumSeeders",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedRatio",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.packSeedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.preferMagnetUrl",
+        "value": false
+      },
+      {
+        "name": "info_category_8000",
+        "value": "BTdirectory does not return categories in its search results. To sync to your apps, include 8000(Other) in your Apps' Sync Categories."
+      },
+      {
+        "name": "info_flaresolverr",
+        "value": "This site may use Cloudflare DDoS Protection, therefore Prowlarr requires <a href=\"https://wiki.servarr.com/prowlarr/faq#can-i-use-flaresolverr-indexers\" target=\"_blank\" rel=\"noreferrer\">FlareSolverr</a> to access it."
+      }
+    ]
+  },
+  {
+    "name": "btstate",
+    "implementation": "Cardigann",
+    "configContract": "CardigannSettings",
+    "enable": true,
+    "priority": 25,
+    "appProfileId": 1,
+    "tags": [
+      8
+    ],
+    "fields": [
+      {
+        "name": "definitionFile",
+        "value": "btstate"
+      },
+      {
+        "name": "baseUrl",
+        "value": null
+      },
+      {
+        "name": "baseSettings.queryLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.grabLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.limitsUnit",
+        "value": 0
+      },
+      {
+        "name": "torrentBaseSettings.appMinimumSeeders",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedRatio",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.packSeedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.preferMagnetUrl",
+        "value": false
+      },
+      {
+        "name": "info_category_8000",
+        "value": "btstate does not return categories in its search results. To sync to your apps, include 8000(Other) in your Apps' Sync Categories."
+      }
+    ]
+  },
+  {
+    "name": "CrackingPatching",
+    "implementation": "Cardigann",
+    "configContract": "CardigannSettings",
+    "enable": true,
+    "priority": 25,
+    "appProfileId": 1,
+    "tags": [],
+    "fields": [
+      {
+        "name": "definitionFile",
+        "value": "crackingpatching"
+      },
+      {
+        "name": "baseUrl",
+        "value": null
+      },
+      {
+        "name": "baseSettings.queryLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.grabLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.limitsUnit",
+        "value": 0
+      },
+      {
+        "name": "torrentBaseSettings.appMinimumSeeders",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedRatio",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.packSeedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.preferMagnetUrl",
+        "value": false
+      }
+    ]
+  },
+  {
+    "name": "DaMagNet",
+    "implementation": "Cardigann",
+    "configContract": "CardigannSettings",
+    "enable": true,
+    "priority": 25,
+    "appProfileId": 1,
+    "tags": [
+      8
+    ],
+    "fields": [
+      {
+        "name": "definitionFile",
+        "value": "damagnet"
+      },
+      {
+        "name": "baseUrl",
+        "value": null
+      },
+      {
+        "name": "baseSettings.queryLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.grabLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.limitsUnit",
+        "value": 0
+      },
+      {
+        "name": "torrentBaseSettings.appMinimumSeeders",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedRatio",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.packSeedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.preferMagnetUrl",
+        "value": false
+      },
+      {
+        "name": "info_category_8000",
+        "value": "DaMagNet does not return categories in its search results. To sync to your apps, include 8000(Other) in your Apps' Sync Categories."
+      },
+      {
+        "name": "info_flaresolverr",
+        "value": "This site may use Cloudflare DDoS Protection, therefore Prowlarr requires <a href=\"https://wiki.servarr.com/prowlarr/faq#can-i-use-flaresolverr-indexers\" target=\"_blank\" rel=\"noreferrer\">FlareSolverr</a> to access it."
+      }
+    ]
+  },
+  {
+    "name": "E-Hentai",
+    "implementation": "Cardigann",
+    "configContract": "CardigannSettings",
+    "enable": true,
+    "priority": 25,
+    "appProfileId": 1,
+    "tags": [],
+    "fields": [
+      {
+        "name": "definitionFile",
+        "value": "ehentai"
+      },
+      {
+        "name": "baseUrl",
+        "value": null
+      },
+      {
+        "name": "baseSettings.queryLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.grabLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.limitsUnit",
+        "value": 0
+      },
+      {
+        "name": "torrentBaseSettings.appMinimumSeeders",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedRatio",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.packSeedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.preferMagnetUrl",
+        "value": false
+      }
+    ]
+  },
+  {
+    "name": "EBookBay",
+    "implementation": "Cardigann",
+    "configContract": "CardigannSettings",
+    "enable": true,
+    "priority": 25,
+    "appProfileId": 1,
+    "tags": [],
+    "fields": [
+      {
+        "name": "definitionFile",
+        "value": "ebookbay"
+      },
+      {
+        "name": "baseUrl",
+        "value": null
+      },
+      {
+        "name": "baseSettings.queryLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.grabLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.limitsUnit",
+        "value": 0
+      },
+      {
+        "name": "torrentBaseSettings.appMinimumSeeders",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedRatio",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.packSeedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.preferMagnetUrl",
+        "value": false
+      }
+    ]
+  },
+  {
+    "name": "EZTV",
+    "implementation": "Cardigann",
+    "configContract": "CardigannSettings",
+    "enable": true,
+    "priority": 25,
+    "appProfileId": 1,
+    "tags": [
+      8
+    ],
+    "fields": [
+      {
+        "name": "definitionFile",
+        "value": "eztv"
+      },
+      {
+        "name": "baseUrl",
+        "value": null
+      },
+      {
+        "name": "baseSettings.queryLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.grabLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.limitsUnit",
+        "value": 0
+      },
+      {
+        "name": "torrentBaseSettings.appMinimumSeeders",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedRatio",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.packSeedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.preferMagnetUrl",
+        "value": false
+      },
+      {
+        "name": "info_flaresolverr",
+        "value": "This site may use Cloudflare DDoS Protection, therefore Prowlarr requires <a href=\"https://wiki.servarr.com/prowlarr/faq#can-i-use-flaresolverr-indexers\" target=\"_blank\" rel=\"noreferrer\">FlareSolverr</a> to access it."
+      }
+    ]
+  },
+  {
+    "name": "FileMood",
+    "implementation": "Cardigann",
+    "configContract": "CardigannSettings",
+    "enable": true,
+    "priority": 25,
+    "appProfileId": 1,
+    "tags": [],
+    "fields": [
+      {
+        "name": "definitionFile",
+        "value": "filemood"
+      },
+      {
+        "name": "baseUrl",
+        "value": null
+      },
+      {
+        "name": "baseSettings.queryLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.grabLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.limitsUnit",
+        "value": 0
+      },
+      {
+        "name": "torrentBaseSettings.appMinimumSeeders",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedRatio",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.packSeedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.preferMagnetUrl",
+        "value": false
+      },
+      {
+        "name": "info_category_8000",
+        "value": "FileMood does not return categories in its search results. To sync to your apps, include 8000(Other) in your Apps' Sync Categories."
+      }
+    ]
+  },
+  {
+    "name": "Free JAV Torrent",
+    "implementation": "Cardigann",
+    "configContract": "CardigannSettings",
+    "enable": true,
+    "priority": 25,
+    "appProfileId": 1,
+    "tags": [],
+    "fields": [
+      {
+        "name": "definitionFile",
+        "value": "freejavtorrent"
+      },
+      {
+        "name": "baseUrl",
+        "value": null
+      },
+      {
+        "name": "baseSettings.queryLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.grabLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.limitsUnit",
+        "value": 0
+      },
+      {
+        "name": "torrentBaseSettings.appMinimumSeeders",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedRatio",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.packSeedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.preferMagnetUrl",
+        "value": false
+      }
+    ]
+  },
+  {
+    "name": "Internet Archive",
+    "implementation": "Cardigann",
+    "configContract": "CardigannSettings",
+    "enable": true,
+    "priority": 25,
+    "appProfileId": 1,
+    "tags": [],
+    "fields": [
+      {
+        "name": "definitionFile",
+        "value": "internetarchive"
+      },
+      {
+        "name": "baseUrl",
+        "value": null
+      },
+      {
+        "name": "baseSettings.queryLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.grabLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.limitsUnit",
+        "value": 0
+      },
+      {
+        "name": "torrentBaseSettings.appMinimumSeeders",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedRatio",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.packSeedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.preferMagnetUrl",
+        "value": false
+      },
+      {
+        "name": "titleOnly",
+        "value": true
+      },
+      {
+        "name": "noMagnet",
+        "value": false
+      },
+      {
+        "name": "sort",
+        "value": 2
+      },
+      {
+        "name": "type",
+        "value": 1
+      }
+    ]
+  },
+  {
+    "name": "kickasstorrents.ws",
+    "implementation": "Cardigann",
+    "configContract": "CardigannSettings",
+    "enable": true,
+    "priority": 25,
+    "appProfileId": 1,
+    "tags": [
+      8
+    ],
+    "fields": [
+      {
+        "name": "definitionFile",
+        "value": "kickasstorrents-ws"
+      },
+      {
+        "name": "baseUrl",
+        "value": "https://kickass.ws/"
+      },
+      {
+        "name": "baseSettings.queryLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.grabLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.limitsUnit",
+        "value": 0
+      },
+      {
+        "name": "torrentBaseSettings.appMinimumSeeders",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedRatio",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.packSeedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.preferMagnetUrl",
+        "value": false
+      },
+      {
+        "name": "sort",
+        "value": 2
+      },
+      {
+        "name": "type",
+        "value": 1
+      },
+      {
+        "name": "info_flaresolverr",
+        "value": "This site may use Cloudflare DDoS Protection, therefore Prowlarr requires <a href=\"https://wiki.servarr.com/prowlarr/faq#can-i-use-flaresolverr-indexers\" target=\"_blank\" rel=\"noreferrer\">FlareSolverr</a> to access it."
+      }
+    ]
+  },
+  {
+    "name": "Knaben",
+    "implementation": "Knaben",
+    "configContract": "NoAuthTorrentBaseSettings",
+    "enable": true,
+    "priority": 25,
+    "appProfileId": 1,
+    "tags": [],
+    "fields": [
+      {
+        "name": "baseUrl",
+        "value": null
+      },
+      {
+        "name": "baseSettings.queryLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.grabLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.limitsUnit",
+        "value": 0
+      },
+      {
+        "name": "torrentBaseSettings.appMinimumSeeders",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedRatio",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.packSeedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.preferMagnetUrl",
+        "value": false
+      }
+    ]
+  },
+  {
+    "name": "LimeTorrents",
+    "implementation": "Cardigann",
+    "configContract": "CardigannSettings",
+    "enable": true,
+    "priority": 25,
+    "appProfileId": 1,
+    "tags": [],
+    "fields": [
+      {
+        "name": "definitionFile",
+        "value": "limetorrents"
+      },
+      {
+        "name": "baseUrl",
+        "value": null
+      },
+      {
+        "name": "baseSettings.queryLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.grabLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.limitsUnit",
+        "value": 0
+      },
+      {
+        "name": "torrentBaseSettings.appMinimumSeeders",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedRatio",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.packSeedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.preferMagnetUrl",
+        "value": false
+      },
+      {
+        "name": "primarydownloadlink",
+        "value": 1
+      },
+      {
+        "name": "fallbackdownloadlink",
+        "value": 0
+      },
+      {
+        "name": "info_download",
+        "value": "As the .torrent download links on this site are known to fail from time to time, you can optionally set as a fallback an automatic alternate link."
+      },
+      {
+        "name": "sort",
+        "value": 0
+      },
+      {
+        "name": "info_category_8000",
+        "value": "LimeTorrents only returns category <b>Other</b> in its <i>Keywordless</i> search results page.</br>To pass your apps' indexer TEST you will need to include the 8000(Other) category."
+      }
+    ]
+  },
+  {
+    "name": "LinuxTracker",
+    "implementation": "Cardigann",
+    "configContract": "CardigannSettings",
+    "enable": true,
+    "priority": 25,
+    "appProfileId": 1,
+    "tags": [],
+    "fields": [
+      {
+        "name": "definitionFile",
+        "value": "linuxtracker"
+      },
+      {
+        "name": "baseUrl",
+        "value": null
+      },
+      {
+        "name": "baseSettings.queryLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.grabLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.limitsUnit",
+        "value": 0
+      },
+      {
+        "name": "torrentBaseSettings.appMinimumSeeders",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedRatio",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.packSeedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.preferMagnetUrl",
+        "value": false
+      }
+    ]
+  },
+  {
+    "name": "Mac Torrents Download",
+    "implementation": "Cardigann",
+    "configContract": "CardigannSettings",
+    "enable": true,
+    "priority": 25,
+    "appProfileId": 1,
+    "tags": [
+      8
+    ],
+    "fields": [
+      {
+        "name": "definitionFile",
+        "value": "mactorrentsdownload"
+      },
+      {
+        "name": "baseUrl",
+        "value": null
+      },
+      {
+        "name": "baseSettings.queryLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.grabLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.limitsUnit",
+        "value": 0
+      },
+      {
+        "name": "torrentBaseSettings.appMinimumSeeders",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedRatio",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.packSeedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.preferMagnetUrl",
+        "value": false
+      },
+      {
+        "name": "info_flaresolverr",
+        "value": "This site may use Cloudflare DDoS Protection, therefore Prowlarr requires <a href=\"https://wiki.servarr.com/prowlarr/faq#can-i-use-flaresolverr-indexers\" target=\"_blank\" rel=\"noreferrer\">FlareSolverr</a> to access it."
+      }
+    ]
+  },
+  {
+    "name": "Magnet Cat",
+    "implementation": "Cardigann",
+    "configContract": "CardigannSettings",
+    "enable": true,
+    "priority": 25,
+    "appProfileId": 1,
+    "tags": [
+      8
+    ],
+    "fields": [
+      {
+        "name": "definitionFile",
+        "value": "magnetcat"
+      },
+      {
+        "name": "baseUrl",
+        "value": null
+      },
+      {
+        "name": "baseSettings.queryLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.grabLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.limitsUnit",
+        "value": 0
+      },
+      {
+        "name": "torrentBaseSettings.appMinimumSeeders",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedRatio",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.packSeedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.preferMagnetUrl",
+        "value": false
+      },
+      {
+        "name": "cat-id",
+        "value": 0
+      },
+      {
+        "name": "sort",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "name": "MagnetDownload",
+    "implementation": "Cardigann",
+    "configContract": "CardigannSettings",
+    "enable": true,
+    "priority": 25,
+    "appProfileId": 1,
+    "tags": [],
+    "fields": [
+      {
+        "name": "definitionFile",
+        "value": "magnetdownload"
+      },
+      {
+        "name": "baseUrl",
+        "value": null
+      },
+      {
+        "name": "baseSettings.queryLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.grabLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.limitsUnit",
+        "value": 0
+      },
+      {
+        "name": "torrentBaseSettings.appMinimumSeeders",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedRatio",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.packSeedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.preferMagnetUrl",
+        "value": false
+      },
+      {
+        "name": "info_category_8000",
+        "value": "MagnetDownload does not return categories in its search results. To sync to your apps, include 8000(Other) in your Apps' Sync Categories."
+      }
+    ]
+  },
+  {
+    "name": "Magnetz",
+    "implementation": "Cardigann",
+    "configContract": "CardigannSettings",
+    "enable": true,
+    "priority": 25,
+    "appProfileId": 1,
+    "tags": [
+      8
+    ],
+    "fields": [
+      {
+        "name": "definitionFile",
+        "value": "magnetz"
+      },
+      {
+        "name": "baseUrl",
+        "value": "https://magnetz.eu/"
+      },
+      {
+        "name": "baseSettings.queryLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.grabLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.limitsUnit",
+        "value": 0
+      },
+      {
+        "name": "torrentBaseSettings.appMinimumSeeders",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedRatio",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.packSeedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.preferMagnetUrl",
+        "value": false
+      },
+      {
+        "name": "info_category_8000",
+        "value": "Magnetz does not return categories in its search results. To sync to your apps, include 8000(Other) in your Apps' Sync Categories."
+      }
+    ]
+  },
+  {
+    "name": "MixtapeTorrent",
+    "implementation": "Cardigann",
+    "configContract": "CardigannSettings",
+    "enable": true,
+    "priority": 25,
+    "appProfileId": 1,
+    "tags": [],
+    "fields": [
+      {
+        "name": "definitionFile",
+        "value": "mixtapetorrent"
+      },
+      {
+        "name": "baseUrl",
+        "value": null
+      },
+      {
+        "name": "baseSettings.queryLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.grabLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.limitsUnit",
+        "value": 0
+      },
+      {
+        "name": "torrentBaseSettings.appMinimumSeeders",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedRatio",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.packSeedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.preferMagnetUrl",
+        "value": false
+      }
+    ]
+  },
+  {
+    "name": "MyPornClub",
+    "implementation": "Cardigann",
+    "configContract": "CardigannSettings",
+    "enable": true,
+    "priority": 25,
+    "appProfileId": 1,
+    "tags": [],
+    "fields": [
+      {
+        "name": "definitionFile",
+        "value": "mypornclub"
+      },
+      {
+        "name": "baseUrl",
+        "value": null
+      },
+      {
+        "name": "baseSettings.queryLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.grabLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.limitsUnit",
+        "value": 0
+      },
+      {
+        "name": "torrentBaseSettings.appMinimumSeeders",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedRatio",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.packSeedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.preferMagnetUrl",
+        "value": false
+      },
+      {
+        "name": "info_flaresolverr",
+        "value": "This site may use Cloudflare DDoS Protection, therefore Prowlarr requires <a href=\"https://wiki.servarr.com/prowlarr/faq#can-i-use-flaresolverr-indexers\" target=\"_blank\" rel=\"noreferrer\">FlareSolverr</a> to access it."
+      }
+    ]
+  },
+  {
+    "name": "nekoBT",
+    "implementation": "Cardigann",
+    "configContract": "CardigannSettings",
+    "enable": true,
+    "priority": 25,
+    "appProfileId": 1,
+    "tags": [],
+    "fields": [
+      {
+        "name": "definitionFile",
+        "value": "nekobt"
+      },
+      {
+        "name": "baseUrl",
+        "value": null
+      },
+      {
+        "name": "baseSettings.queryLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.grabLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.limitsUnit",
+        "value": 0
+      },
+      {
+        "name": "torrentBaseSettings.appMinimumSeeders",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedRatio",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.packSeedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.preferMagnetUrl",
+        "value": false
+      },
+      {
+        "name": "apikey",
+        "value": ""
+      },
+      {
+        "name": "info_key",
+        "value": "API key is optional. You can find or generate a new API Key by accessing your <a href=\"https://nekobt.to/\" target=\"_blank\">nekoBT</a> account settings page if needed."
+      },
+      {
+        "name": "incltags",
+        "value": false
+      },
+      {
+        "name": "info_tags",
+        "value": "To be used with Sonarr and Radarr custom formats, and any other downstream automations/filtering. See <a href=\"https://wiki.nekobt.to/info/metadata/#auto-titles\" target=\"_blank\">wiki</a> for more information."
+      },
+      {
+        "name": "levels",
+        "value": 0
+      },
+      {
+        "name": "audio_lang",
+        "value": ""
+      },
+      {
+        "name": "fansub_lang",
+        "value": ""
+      },
+      {
+        "name": "sub_lang",
+        "value": ""
+      },
+      {
+        "name": "hardsub",
+        "value": 0
+      },
+      {
+        "name": "otl",
+        "value": 0
+      },
+      {
+        "name": "mtl",
+        "value": 0
+      },
+      {
+        "name": "group_id",
+        "value": ""
+      }
+    ]
+  },
+  {
+    "name": "Nipponsei",
+    "implementation": "Cardigann",
+    "configContract": "CardigannSettings",
+    "enable": true,
+    "priority": 25,
+    "appProfileId": 1,
+    "tags": [],
+    "fields": [
+      {
+        "name": "definitionFile",
+        "value": "nipponsei"
+      },
+      {
+        "name": "baseUrl",
+        "value": null
+      },
+      {
+        "name": "baseSettings.queryLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.grabLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.limitsUnit",
+        "value": 0
+      },
+      {
+        "name": "torrentBaseSettings.appMinimumSeeders",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedRatio",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.packSeedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.preferMagnetUrl",
+        "value": false
+      }
+    ]
+  },
+  {
+    "name": "Nyaa.si",
+    "implementation": "Cardigann",
+    "configContract": "CardigannSettings",
+    "enable": true,
+    "priority": 25,
+    "appProfileId": 1,
+    "tags": [],
+    "fields": [
+      {
+        "name": "definitionFile",
+        "value": "nyaasi"
+      },
+      {
+        "name": "baseUrl",
+        "value": null
+      },
+      {
+        "name": "baseSettings.queryLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.grabLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.limitsUnit",
+        "value": 0
+      },
+      {
+        "name": "torrentBaseSettings.appMinimumSeeders",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedRatio",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.packSeedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.preferMagnetUrl",
+        "value": false
+      },
+      {
+        "name": "prefer_magnet_links",
+        "value": true
+      },
+      {
+        "name": "sonarr_compatibility",
+        "value": false
+      },
+      {
+        "name": "strip_s01",
+        "value": false
+      },
+      {
+        "name": "radarr_compatibility",
+        "value": false
+      },
+      {
+        "name": "filter-id",
+        "value": 0
+      },
+      {
+        "name": "cat-id",
+        "value": 0
+      },
+      {
+        "name": "sort",
+        "value": 0
+      },
+      {
+        "name": "type",
+        "value": 1
+      }
+    ]
+  },
+  {
+    "name": "OneJAV",
+    "implementation": "Cardigann",
+    "configContract": "CardigannSettings",
+    "enable": true,
+    "priority": 25,
+    "appProfileId": 1,
+    "tags": [],
+    "fields": [
+      {
+        "name": "definitionFile",
+        "value": "onejav"
+      },
+      {
+        "name": "baseUrl",
+        "value": null
+      },
+      {
+        "name": "baseSettings.queryLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.grabLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.limitsUnit",
+        "value": 0
+      },
+      {
+        "name": "torrentBaseSettings.appMinimumSeeders",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedRatio",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.packSeedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.preferMagnetUrl",
+        "value": false
+      },
+      {
+        "name": "info_flaresolverr",
+        "value": "This site may use Cloudflare DDoS Protection, therefore Prowlarr requires <a href=\"https://wiki.servarr.com/prowlarr/faq#can-i-use-flaresolverr-indexers\" target=\"_blank\" rel=\"noreferrer\">FlareSolverr</a> to access it."
+      }
+    ]
+  },
+  {
+    "name": "plugintorrent",
+    "implementation": "Cardigann",
+    "configContract": "CardigannSettings",
+    "enable": true,
+    "priority": 25,
+    "appProfileId": 1,
+    "tags": [],
+    "fields": [
+      {
+        "name": "definitionFile",
+        "value": "plugintorrent"
+      },
+      {
+        "name": "baseUrl",
+        "value": null
+      },
+      {
+        "name": "baseSettings.queryLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.grabLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.limitsUnit",
+        "value": 0
+      },
+      {
+        "name": "torrentBaseSettings.appMinimumSeeders",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedRatio",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.packSeedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.preferMagnetUrl",
+        "value": false
+      },
+      {
+        "name": "sort",
+        "value": 0
+      },
+      {
+        "name": "type",
+        "value": 1
+      }
+    ]
+  },
+  {
+    "name": "PornRips",
+    "implementation": "Cardigann",
+    "configContract": "CardigannSettings",
+    "enable": true,
+    "priority": 25,
+    "appProfileId": 1,
+    "tags": [
+      8
+    ],
+    "fields": [
+      {
+        "name": "definitionFile",
+        "value": "pornrips"
+      },
+      {
+        "name": "baseUrl",
+        "value": null
+      },
+      {
+        "name": "baseSettings.queryLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.grabLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.limitsUnit",
+        "value": 0
+      },
+      {
+        "name": "torrentBaseSettings.appMinimumSeeders",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedRatio",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.packSeedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.preferMagnetUrl",
+        "value": false
+      },
+      {
+        "name": "info_flaresolverr",
+        "value": "This site may use Cloudflare DDoS Protection, therefore Prowlarr requires <a href=\"https://wiki.servarr.com/prowlarr/faq#can-i-use-flaresolverr-indexers\" target=\"_blank\" rel=\"noreferrer\">FlareSolverr</a> to access it."
+      }
+    ]
+  },
+  {
+    "name": "Sexy-Pics",
+    "implementation": "Cardigann",
+    "configContract": "CardigannSettings",
+    "enable": true,
+    "priority": 25,
+    "appProfileId": 1,
+    "tags": [
+      8
+    ],
+    "fields": [
+      {
+        "name": "definitionFile",
+        "value": "sexypics"
+      },
+      {
+        "name": "baseUrl",
+        "value": null
+      },
+      {
+        "name": "baseSettings.queryLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.grabLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.limitsUnit",
+        "value": 0
+      },
+      {
+        "name": "torrentBaseSettings.appMinimumSeeders",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedRatio",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.packSeedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.preferMagnetUrl",
+        "value": false
+      },
+      {
+        "name": "sort",
+        "value": 0
+      },
+      {
+        "name": "type",
+        "value": 1
+      },
+      {
+        "name": "info_flaresolverr",
+        "value": "This site may use Cloudflare DDoS Protection, therefore Prowlarr requires <a href=\"https://wiki.servarr.com/prowlarr/faq#can-i-use-flaresolverr-indexers\" target=\"_blank\" rel=\"noreferrer\">FlareSolverr</a> to access it."
+      }
+    ]
+  },
+  {
+    "name": "Shana Project",
+    "implementation": "Cardigann",
+    "configContract": "CardigannSettings",
+    "enable": true,
+    "priority": 25,
+    "appProfileId": 1,
+    "tags": [],
+    "fields": [
+      {
+        "name": "definitionFile",
+        "value": "shanaproject"
+      },
+      {
+        "name": "baseUrl",
+        "value": null
+      },
+      {
+        "name": "baseSettings.queryLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.grabLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.limitsUnit",
+        "value": 0
+      },
+      {
+        "name": "torrentBaseSettings.appMinimumSeeders",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedRatio",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.packSeedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.preferMagnetUrl",
+        "value": false
+      },
+      {
+        "name": "sort",
+        "value": 0
+      },
+      {
+        "name": "type",
+        "value": 1
+      },
+      {
+        "name": "info",
+        "value": "This site only supports searching for Titles. Do not add a season or episode number, or a quality to your query."
+      }
+    ]
+  },
+  {
+    "name": "showRSS",
+    "implementation": "Cardigann",
+    "configContract": "CardigannSettings",
+    "enable": true,
+    "priority": 25,
+    "appProfileId": 1,
+    "tags": [],
+    "fields": [
+      {
+        "name": "definitionFile",
+        "value": "showrss"
+      },
+      {
+        "name": "baseUrl",
+        "value": null
+      },
+      {
+        "name": "baseSettings.queryLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.grabLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.limitsUnit",
+        "value": 0
+      },
+      {
+        "name": "torrentBaseSettings.appMinimumSeeders",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedRatio",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.packSeedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.preferMagnetUrl",
+        "value": false
+      }
+    ]
+  },
+  {
+    "name": "showRSS other",
+    "implementation": "TorrentRssIndexer",
+    "configContract": "TorrentRssIndexerSettings",
+    "enable": true,
+    "priority": 25,
+    "appProfileId": 1,
+    "tags": [],
+    "fields": [
+      {
+        "name": "baseUrl",
+        "value": "https://showrss.info/other/all.rss"
+      },
+      {
+        "name": "cookie",
+        "value": null
+      },
+      {
+        "name": "allowZeroSize",
+        "value": true
+      },
+      {
+        "name": "defaultReleaseSize",
+        "value": 512
+      },
+      {
+        "name": "baseSettings.queryLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.grabLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.limitsUnit",
+        "value": 0
+      },
+      {
+        "name": "torrentBaseSettings.appMinimumSeeders",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedRatio",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.packSeedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.preferMagnetUrl",
+        "value": false
+      }
+    ]
+  },
+  {
+    "name": "SkidrowRepack",
+    "implementation": "Cardigann",
+    "configContract": "CardigannSettings",
+    "enable": true,
+    "priority": 25,
+    "appProfileId": 1,
+    "tags": [
+      8
+    ],
+    "fields": [
+      {
+        "name": "definitionFile",
+        "value": "skidrowrepack"
+      },
+      {
+        "name": "baseUrl",
+        "value": null
+      },
+      {
+        "name": "baseSettings.queryLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.grabLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.limitsUnit",
+        "value": 0
+      },
+      {
+        "name": "torrentBaseSettings.appMinimumSeeders",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedRatio",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.packSeedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.preferMagnetUrl",
+        "value": false
+      }
+    ]
+  },
+  {
+    "name": "SubsPlease",
+    "implementation": "SubsPlease",
+    "configContract": "NoAuthTorrentBaseSettings",
+    "enable": true,
+    "priority": 25,
+    "appProfileId": 1,
+    "tags": [],
+    "fields": [
+      {
+        "name": "baseUrl",
+        "value": "https://subsplease.org/"
+      },
+      {
+        "name": "baseSettings.queryLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.grabLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.limitsUnit",
+        "value": 0
+      },
+      {
+        "name": "torrentBaseSettings.appMinimumSeeders",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedRatio",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.packSeedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.preferMagnetUrl",
+        "value": false
+      }
+    ]
+  },
+  {
+    "name": "sukebei.nyaa.si",
+    "implementation": "Cardigann",
+    "configContract": "CardigannSettings",
+    "enable": true,
+    "priority": 25,
+    "appProfileId": 1,
+    "tags": [],
+    "fields": [
+      {
+        "name": "definitionFile",
+        "value": "sukebeinyaasi"
+      },
+      {
+        "name": "baseUrl",
+        "value": null
+      },
+      {
+        "name": "baseSettings.queryLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.grabLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.limitsUnit",
+        "value": 0
+      },
+      {
+        "name": "torrentBaseSettings.appMinimumSeeders",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedRatio",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.packSeedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.preferMagnetUrl",
+        "value": false
+      },
+      {
+        "name": "filter-id",
+        "value": 0
+      },
+      {
+        "name": "cat-id",
+        "value": 0
+      },
+      {
+        "name": "sort",
+        "value": 0
+      },
+      {
+        "name": "type",
+        "value": 1
+      }
+    ]
+  },
+  {
+    "name": "The Pirate Bay",
+    "implementation": "Cardigann",
+    "configContract": "CardigannSettings",
+    "enable": true,
+    "priority": 25,
+    "appProfileId": 1,
+    "tags": [],
+    "fields": [
+      {
+        "name": "definitionFile",
+        "value": "thepiratebay"
+      },
+      {
+        "name": "baseUrl",
+        "value": null
+      },
+      {
+        "name": "baseSettings.queryLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.grabLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.limitsUnit",
+        "value": 0
+      },
+      {
+        "name": "torrentBaseSettings.appMinimumSeeders",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedRatio",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.packSeedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.preferMagnetUrl",
+        "value": false
+      },
+      {
+        "name": "apiurl",
+        "value": "apibay.org"
+      },
+      {
+        "name": "top100",
+        "value": 6
+      },
+      {
+        "name": "info_top100",
+        "value": "TPB indexer uses <b>top100_recent</b> for its <i>TEST</i> and <i>keyword-less</i> searches. However TPB will often only include Movies and TV in its top100_recent list which makes setting up Lidarr for Audio or other similar *Arr apps problematic. By changing the top100 selector you will make the indexer use a more focused top100 for the category group your *Arr app uses."
+      },
+      {
+        "name": "uploader",
+        "value": ""
+      },
+      {
+        "name": "info_uploader",
+        "value": "You can filter by Uploader by entering a Case Sensitive username, or leave empty to get all results.<br>Note: this is the username of the Uploader and not the Groupname that often show up at the end of TPB titles, eg -MeGusta."
+      }
+    ]
+  },
+  {
+    "name": "Tokyo Toshokan",
+    "implementation": "Cardigann",
+    "configContract": "CardigannSettings",
+    "enable": true,
+    "priority": 25,
+    "appProfileId": 1,
+    "tags": [],
+    "fields": [
+      {
+        "name": "definitionFile",
+        "value": "tokyotosho"
+      },
+      {
+        "name": "baseUrl",
+        "value": null
+      },
+      {
+        "name": "baseSettings.queryLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.grabLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.limitsUnit",
+        "value": 0
+      },
+      {
+        "name": "torrentBaseSettings.appMinimumSeeders",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedRatio",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.packSeedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.preferMagnetUrl",
+        "value": false
+      },
+      {
+        "name": "cat",
+        "value": 0
+      }
+    ]
+  },
+  {
+    "name": "Torrent Downloads",
+    "implementation": "Cardigann",
+    "configContract": "CardigannSettings",
+    "enable": true,
+    "priority": 25,
+    "appProfileId": 1,
+    "tags": [],
+    "fields": [
+      {
+        "name": "definitionFile",
+        "value": "torrentdownloads"
+      },
+      {
+        "name": "baseUrl",
+        "value": null
+      },
+      {
+        "name": "baseSettings.queryLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.grabLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.limitsUnit",
+        "value": 0
+      },
+      {
+        "name": "torrentBaseSettings.appMinimumSeeders",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedRatio",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.packSeedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.preferMagnetUrl",
+        "value": false
+      },
+      {
+        "name": "info_flaresolverr",
+        "value": "This site may use Cloudflare DDoS Protection, therefore Prowlarr requires <a href=\"https://wiki.servarr.com/prowlarr/faq#can-i-use-flaresolverr-indexers\" target=\"_blank\" rel=\"noreferrer\">FlareSolverr</a> to access it."
+      },
+      {
+        "name": "primarydownloadlink",
+        "value": 1
+      },
+      {
+        "name": "fallbackdownloadlink",
+        "value": 0
+      },
+      {
+        "name": "info_download",
+        "value": "As the .torrent download links on this site are known to fail from time to time, you can optionally set as a fallback an automatic alternate link."
+      }
+    ]
+  },
+  {
+    "name": "TorrentDownload",
+    "implementation": "Cardigann",
+    "configContract": "CardigannSettings",
+    "enable": true,
+    "priority": 25,
+    "appProfileId": 1,
+    "tags": [],
+    "fields": [
+      {
+        "name": "definitionFile",
+        "value": "torrentdownload"
+      },
+      {
+        "name": "baseUrl",
+        "value": null
+      },
+      {
+        "name": "baseSettings.queryLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.grabLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.limitsUnit",
+        "value": 0
+      },
+      {
+        "name": "torrentBaseSettings.appMinimumSeeders",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedRatio",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.packSeedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.preferMagnetUrl",
+        "value": false
+      },
+      {
+        "name": "sort",
+        "value": 1
+      }
+    ]
+  },
+  {
+    "name": "TorrentKitty",
+    "implementation": "Cardigann",
+    "configContract": "CardigannSettings",
+    "enable": true,
+    "priority": 25,
+    "appProfileId": 1,
+    "tags": [],
+    "fields": [
+      {
+        "name": "definitionFile",
+        "value": "torrentkitty"
+      },
+      {
+        "name": "baseUrl",
+        "value": null
+      },
+      {
+        "name": "baseSettings.queryLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.grabLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.limitsUnit",
+        "value": 0
+      },
+      {
+        "name": "torrentBaseSettings.appMinimumSeeders",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedRatio",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.packSeedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.preferMagnetUrl",
+        "value": false
+      },
+      {
+        "name": "info_flaresolverr",
+        "value": "This site may use Cloudflare DDoS Protection, therefore Prowlarr requires <a href=\"https://wiki.servarr.com/prowlarr/faq#can-i-use-flaresolverr-indexers\" target=\"_blank\" rel=\"noreferrer\">FlareSolverr</a> to access it."
+      },
+      {
+        "name": "info_category_8000",
+        "value": "TorrentKitty does not return categories in its search results. To sync to your apps, include 8000(Other) in your Apps' Sync Categories."
+      }
+    ]
+  },
+  {
+    "name": "TorrentProject2",
+    "implementation": "Cardigann",
+    "configContract": "CardigannSettings",
+    "enable": true,
+    "priority": 25,
+    "appProfileId": 1,
+    "tags": [
+      8
+    ],
+    "fields": [
+      {
+        "name": "definitionFile",
+        "value": "torrentproject2"
+      },
+      {
+        "name": "baseUrl",
+        "value": null
+      },
+      {
+        "name": "baseSettings.queryLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.grabLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.limitsUnit",
+        "value": 0
+      },
+      {
+        "name": "torrentBaseSettings.appMinimumSeeders",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedRatio",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.packSeedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.preferMagnetUrl",
+        "value": false
+      },
+      {
+        "name": "filter-verified",
+        "value": false
+      },
+      {
+        "name": "sort",
+        "value": 0
+      },
+      {
+        "name": "info_category_8000",
+        "value": "TorrentProject2 does not return categories in its search results. To sync to your apps, include 8000(Other) in your Apps' Sync Categories."
+      }
+    ]
+  },
+  {
+    "name": "TorrentsCSV",
+    "implementation": "TorrentsCSV",
+    "configContract": "NoAuthTorrentBaseSettings",
+    "enable": true,
+    "priority": 25,
+    "appProfileId": 6,
+    "tags": [],
+    "fields": [
+      {
+        "name": "baseUrl",
+        "value": "https://torrents-csv.com/"
+      },
+      {
+        "name": "baseSettings.queryLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.grabLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.limitsUnit",
+        "value": 0
+      },
+      {
+        "name": "torrentBaseSettings.appMinimumSeeders",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedRatio",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.packSeedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.preferMagnetUrl",
+        "value": false
+      }
+    ]
+  },
+  {
+    "name": "Uindex",
+    "implementation": "Cardigann",
+    "configContract": "CardigannSettings",
+    "enable": true,
+    "priority": 25,
+    "appProfileId": 1,
+    "tags": [],
+    "fields": [
+      {
+        "name": "definitionFile",
+        "value": "uindex"
+      },
+      {
+        "name": "baseUrl",
+        "value": null
+      },
+      {
+        "name": "baseSettings.queryLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.grabLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.limitsUnit",
+        "value": 0
+      },
+      {
+        "name": "torrentBaseSettings.appMinimumSeeders",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedRatio",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.packSeedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.preferMagnetUrl",
+        "value": false
+      },
+      {
+        "name": "info_flaresolverr",
+        "value": "This site may use Cloudflare DDoS Protection, therefore Prowlarr requires <a href=\"https://wiki.servarr.com/prowlarr/faq#can-i-use-flaresolverr-indexers\" target=\"_blank\" rel=\"noreferrer\">FlareSolverr</a> to access it."
+      }
+    ]
+  },
+  {
+    "name": "VST Torrentz",
+    "implementation": "Cardigann",
+    "configContract": "CardigannSettings",
+    "enable": true,
+    "priority": 25,
+    "appProfileId": 1,
+    "tags": [],
+    "fields": [
+      {
+        "name": "definitionFile",
+        "value": "vsttorrents"
+      },
+      {
+        "name": "baseUrl",
+        "value": null
+      },
+      {
+        "name": "baseSettings.queryLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.grabLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.limitsUnit",
+        "value": 0
+      },
+      {
+        "name": "torrentBaseSettings.appMinimumSeeders",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedRatio",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.packSeedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.preferMagnetUrl",
+        "value": false
+      }
+    ]
+  },
+  {
+    "name": "VSTorrent",
+    "implementation": "Cardigann",
+    "configContract": "CardigannSettings",
+    "enable": true,
+    "priority": 25,
+    "appProfileId": 1,
+    "tags": [],
+    "fields": [
+      {
+        "name": "definitionFile",
+        "value": "vstorrent"
+      },
+      {
+        "name": "baseUrl",
+        "value": null
+      },
+      {
+        "name": "baseSettings.queryLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.grabLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.limitsUnit",
+        "value": 0
+      },
+      {
+        "name": "torrentBaseSettings.appMinimumSeeders",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedRatio",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.packSeedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.preferMagnetUrl",
+        "value": false
+      },
+      {
+        "name": "sort",
+        "value": 0
+      },
+      {
+        "name": "type",
+        "value": 1
+      }
+    ]
+  },
+  {
+    "name": "XXXClub",
+    "implementation": "Cardigann",
+    "configContract": "CardigannSettings",
+    "enable": true,
+    "priority": 25,
+    "appProfileId": 1,
+    "tags": [
+      8
+    ],
+    "fields": [
+      {
+        "name": "definitionFile",
+        "value": "xxxclub"
+      },
+      {
+        "name": "baseUrl",
+        "value": null
+      },
+      {
+        "name": "baseSettings.queryLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.grabLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.limitsUnit",
+        "value": 0
+      },
+      {
+        "name": "torrentBaseSettings.appMinimumSeeders",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedRatio",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.packSeedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.preferMagnetUrl",
+        "value": false
+      },
+      {
+        "name": "info_flaresolverr",
+        "value": "This site may use Cloudflare DDoS Protection, therefore Prowlarr requires <a href=\"https://wiki.servarr.com/prowlarr/faq#can-i-use-flaresolverr-indexers\" target=\"_blank\" rel=\"noreferrer\">FlareSolverr</a> to access it."
+      }
+    ]
+  },
+  {
+    "name": "YTS",
+    "implementation": "Cardigann",
+    "configContract": "CardigannSettings",
+    "enable": true,
+    "priority": 25,
+    "appProfileId": 1,
+    "tags": [],
+    "fields": [
+      {
+        "name": "definitionFile",
+        "value": "yts"
+      },
+      {
+        "name": "baseUrl",
+        "value": null
+      },
+      {
+        "name": "baseSettings.queryLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.grabLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.limitsUnit",
+        "value": 0
+      },
+      {
+        "name": "torrentBaseSettings.appMinimumSeeders",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedRatio",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.packSeedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.preferMagnetUrl",
+        "value": false
+      },
+      {
+        "name": "apiurl",
+        "value": "movies-api.accel.li"
+      }
+    ]
+  }
+]

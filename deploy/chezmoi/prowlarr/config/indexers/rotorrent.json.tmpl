@@ -1,0 +1,77 @@
+[
+  {
+    "name": "RoTorrent (API)",
+    "implementation": "Cardigann",
+    "configContract": "CardigannSettings",
+    "enable": true,
+    "priority": 25,
+    "appProfileId": 5,
+    "tags": [],
+    "fields": [
+      {
+        "name": "definitionFile",
+        "value": "rotorrent-api"
+      },
+      {
+        "name": "baseUrl",
+        "value": "https://rotorrent.info/"
+      },
+      {
+        "name": "baseSettings.queryLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.grabLimit",
+        "value": null
+      },
+      {
+        "name": "baseSettings.limitsUnit",
+        "value": 0
+      },
+      {
+        "name": "torrentBaseSettings.appMinimumSeeders",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedRatio",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.seedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.packSeedTime",
+        "value": null
+      },
+      {
+        "name": "torrentBaseSettings.preferMagnetUrl",
+        "value": false
+      },
+      {
+        "name": "apikey",
+        "value": "{{ (bitwardenSecrets "de71f2ea-48e8-4b82-abd4-b52f01818808").value }}"
+      },
+      {
+        "name": "info_key",
+        "value": "Find or Generate a new API Token by accessing your <a href=\"https://rotorrent.info/\" target=\"_blank\">RoTorrent</a> account <i>My Settings</i> page and clicking on the <b>API Key</b> tab."
+      },
+      {
+        "name": "freeleech",
+        "value": false
+      },
+      {
+        "name": "single_file_release_use_filename",
+        "value": true
+      },
+      {
+        "name": "sort",
+        "value": 0
+      },
+      {
+        "name": "type",
+        "value": 1
+      }
+    ]
+  }
+]

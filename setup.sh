@@ -272,10 +272,12 @@ render_nzbhydra() {
 # refresh-secrets — patch only secret fields in-place in existing app-managed configs
 # force         — unconditional full-render (original behavior)
 RENDER_MODE="init"
+RESTORE_PROWLARR=false
 for arg in "$@"; do
   case "$arg" in
     --refresh-secrets) RENDER_MODE="refresh-secrets" ;;
     --force) RENDER_MODE="force" ;;
+    --restore-prowlarr) RESTORE_PROWLARR=true ;;
   esac
 done
 
@@ -612,3 +614,8 @@ if [ "$ERRORS" -gt 0 ]; then
   exit 1
 fi
 echo "✅ Setup complete ($RENDER_MODE). Ready for: docker compose up -d"
+
+if [ "$RESTORE_PROWLARR" = true ]; then
+  echo "→ Bootstrapping Prowlarr indexers from repository definitions and BWS"
+  "$SCRIPT_DIR/scripts/prowlarr-bootstrap.sh"
+fi
