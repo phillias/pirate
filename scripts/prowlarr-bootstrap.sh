@@ -5,6 +5,7 @@ SCRIPT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 CONFIG_DIR="$SCRIPT_DIR/prowlarr/config"
 DEFINITIONS_DIR="$CONFIG_DIR/Definitions"
 INDEXERS_DIR="$CONFIG_DIR/indexers"
+umask 077
 
 source "$SCRIPT_DIR/lib/pirate-common.sh"
 
@@ -17,6 +18,9 @@ load_bws_secrets || { log_error "could not load PIRATE_* secrets from BWS"; exit
 : "${PROWLARR_API_KEY:?PIRATE_PROWLARR_API_KEY is required}"
 
 mkdir -p "$DEFINITIONS_DIR" "$INDEXERS_DIR"
+TMP_DIR="$(mktemp -d "${TMPDIR:-/tmp}/pirate-prowlarr-bootstrap.XXXXXX")"
+trap 'rm -rf -- "$TMP_DIR"; find "$INDEXERS_DIR" -maxdepth 1 -type f -name "*.json" -delete' EXIT
+
 cp -a "$SCRIPT_DIR/prowlarr/data/Definitions/." "$DEFINITIONS_DIR/"
 
 # The private instance resources are chezmoi templates. They are rendered
@@ -25,9 +29,6 @@ cp -a "$SCRIPT_DIR/prowlarr/data/Definitions/." "$DEFINITIONS_DIR/"
 chezmoi --source "$SCRIPT_DIR/deploy/chezmoi" --destination "$SCRIPT_DIR" apply --include files
 chmod 700 "$INDEXERS_DIR"
 find "$INDEXERS_DIR" -maxdepth 1 -type f -name '*.json' -exec chmod 600 {} +
-
-TMP_DIR="$(mktemp -d "${TMPDIR:-/tmp}/pirate-prowlarr-bootstrap.XXXXXX")"
-trap 'rm -rf -- "$TMP_DIR"; find "$INDEXERS_DIR" -maxdepth 1 -type f -name "*.json" -delete' EXIT
 
 printf 'header = "X-Api-Key: %s"\nheader = "Content-Type: application/json"\n' \
   "$PROWLARR_API_KEY" > "$TMP_DIR/curl.conf"

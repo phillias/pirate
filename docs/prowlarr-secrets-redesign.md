@@ -94,6 +94,19 @@ pattern is accepted, rotate one provider at a time:
 No application API-key rotation is part of this canary.
 
 ## Guardrails
+- Run gitleaks on the branch and review the report for credential findings;
+  any newly introduced finding fails the change.
+- Never put a BWS value, rendered `config/Definitions` file, shell-expanded
+  API payload, or debug response containing credentials in git, PR text, or
+  CI artifacts.
+- Keep runtime files ignored and apply templates from a checked-in source
+  directory. Do not copy a live SQLite database while Prowlarr is running.
+- Treat failed tests by category (provider down, invalid credential,
+  Cloudflare/challenge, parser regression, or network/proxy failure) before
+  changing engines or rotating secrets.
+- The full definition sweep, provider inventory, and any non-Prowlarr stack
+  changes remain in pirate#43; this document and the RetroToon canary prove
+  the pattern only.
 
 ## Greenfield restore
 
@@ -115,17 +128,3 @@ This copies the tracked Prowlarr definitions, starts only the Prowlarr
 container as needed, waits for its API, and creates missing indexers from the
 inventory. It is idempotent by indexer name and reports each failed HTTP
 registration without printing a credential.
-
-- Run gitleaks on the branch and review the report for credential findings;
-  any newly introduced finding fails the change.
-- Never put a BWS value, rendered `config/Definitions` file, shell-expanded
-  API payload, or debug response containing credentials in git, PR text, or
-  CI artifacts.
-- Keep runtime files ignored and apply templates from a checked-in source
-  directory. Do not copy a live SQLite database while Prowlarr is running.
-- Treat failed tests by category (provider down, invalid credential,
-  Cloudflare/challenge, parser regression, or network/proxy failure) before
-  changing engines or rotating secrets.
-- The full definition sweep, provider inventory, and any non-Prowlarr stack
-  changes remain in pirate#43; this document and the RetroToon canary prove
-  the pattern only.
