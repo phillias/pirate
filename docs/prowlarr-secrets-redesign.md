@@ -94,6 +94,7 @@ pattern is accepted, rotate one provider at a time:
 No application API-key rotation is part of this canary.
 
 ## Guardrails
+
 - Run gitleaks on the branch and review the report for credential findings;
   any newly introduced finding fails the change.
 - Never put a BWS value, rendered `config/Definitions` file, shell-expanded
