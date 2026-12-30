@@ -92,6 +92,7 @@ Options:
   --generate-secrets  Auto-generate secrets and write to BWS
   --force-setup       Force re-run of setup.sh even if configs already rendered
   --restore-prowlarr  Register the tracked Prowlarr indexers after rendering
+  --restore-jackett   Register the tracked Jackett indexers after rendering
   --profile <name>    Compose profile (default: all)
   --dry-run           Show what would be done
   --non-interactive   Never prompt (CI/headless): print guidance, skip
@@ -116,6 +117,7 @@ SKIP_HEALTHCHECK=false
 GENERATE_SECRETS=false
 FORCE_SETUP=false
 RESTORE_PROWLARR=false
+RESTORE_JACKETT=false
 PROFILE="all"
 DRY_RUN=false
 NON_INTERACTIVE=false
@@ -130,6 +132,7 @@ while [[ $# -gt 0 ]]; do
     --generate-secrets) GENERATE_SECRETS=true ;;
     --force-setup) FORCE_SETUP=true ;;
     --restore-prowlarr) RESTORE_PROWLARR=true ;;
+    --restore-jackett) RESTORE_JACKETT=true ;;
     --profile) PROFILE="$2"; shift ;;
     --dry-run) DRY_RUN=true ;;
     --non-interactive) NON_INTERACTIVE=true ;;
@@ -725,7 +728,7 @@ compute_marker_hash() {
 run_setup() {
   log_step 8 "Run setup.sh to render all configs"
 
-  if [ "$FORCE_SETUP" != true ] && [ "$RESTORE_PROWLARR" != true ] && [ -f ".setup-marker" ]; then
+  if [ "$FORCE_SETUP" != true ] && [ "$RESTORE_PROWLARR" != true ] && [ "$RESTORE_JACKETT" != true ] && [ -f ".setup-marker" ]; then
     local current_hash stored_hash
     current_hash="$(compute_marker_hash)"
     stored_hash="$(cat .setup-marker 2>/dev/null || echo "")"
@@ -748,6 +751,7 @@ run_setup() {
 
   local setup_args=()
   [ "$RESTORE_PROWLARR" = true ] && setup_args+=(--restore-prowlarr)
+  [ "$RESTORE_JACKETT" = true ] && setup_args+=(--restore-jackett)
   if ./setup.sh "${setup_args[@]}"; then
     log_ok "setup.sh completed successfully"
     compute_marker_hash > .setup-marker
