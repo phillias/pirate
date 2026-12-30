@@ -9,7 +9,7 @@
     "id": "apikey",
     "type": "inputstring",
     "name": "API Key",
-    "value": "{{ (bitwardenSecrets "cc9023e6-52a3-41ec-920a-b52f017ef20d").value }}"
+    "value": {{ (bitwardenSecrets "cc9023e6-52a3-41ec-920a-b52f017ef20d").value | toJson }}
   },
   {
     "id": "cookieheader",

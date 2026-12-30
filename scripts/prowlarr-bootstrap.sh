@@ -26,7 +26,10 @@ cp -a "$SCRIPT_DIR/prowlarr/data/Definitions/." "$DEFINITIONS_DIR/"
 # The private instance resources are chezmoi templates. They are rendered
 # only for this run and removed by the EXIT trap; no provider credential is
 # persisted in the repository or in a long-lived config file.
-chezmoi --source "$SCRIPT_DIR/deploy/chezmoi" --destination "$SCRIPT_DIR" apply --include files
+# Scope the apply to prowlarr/. This source also contains Jackett templates,
+# and applying those would replace saved Jackett configs, including a
+# protected RuTracker password, without Jackett's skip checks or password POST.
+chezmoi --source "$SCRIPT_DIR/deploy/chezmoi" --destination "$SCRIPT_DIR" apply --include files -- "$SCRIPT_DIR/prowlarr"
 chmod 700 "$INDEXERS_DIR"
 find "$INDEXERS_DIR" -maxdepth 1 -type f -name '*.json' -exec chmod 600 {} +
 

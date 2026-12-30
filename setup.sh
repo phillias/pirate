@@ -528,10 +528,25 @@ PY
   echo "   → .env (compose-interpolated vars refreshed)"
 }
 
+# Indexer restore loads its own vault secrets and does not need a full
+# re-render. A retained config must still run a requested restore; exiting
+# here used to report success without registering any indexers.
+run_requested_restores() {
+  if [ "$RESTORE_PROWLARR" = true ]; then
+    echo "→ Bootstrapping Prowlarr indexers from repository definitions and BWS"
+    "$SCRIPT_DIR/scripts/prowlarr-bootstrap.sh"
+  fi
+  if [ "$RESTORE_JACKETT" = true ]; then
+    echo "→ Bootstrapping Jackett indexers from repository definitions and BWS"
+    "$SCRIPT_DIR/scripts/jackett-bootstrap.sh"
+  fi
+}
+
 if [ -n "$MISSING_VARS" ]; then
   if [ -n "$SHELFMARK_VOLUME" ] && retained_config_ready; then
     echo "   ⚠️  Keeping existing generated configuration; missing:$MISSING_VARS"
     refresh_compose_env
+    run_requested_restores
     exit 0
   fi
   echo "❌ Cannot render complete configuration; missing:$MISSING_VARS"
@@ -617,12 +632,4 @@ if [ "$ERRORS" -gt 0 ]; then
 fi
 echo "✅ Setup complete ($RENDER_MODE). Ready for: docker compose up -d"
 
-if [ "$RESTORE_PROWLARR" = true ]; then
-  echo "→ Bootstrapping Prowlarr indexers from repository definitions and BWS"
-  "$SCRIPT_DIR/scripts/prowlarr-bootstrap.sh"
-fi
-
-if [ "$RESTORE_JACKETT" = true ]; then
-  echo "→ Bootstrapping Jackett indexers from repository definitions and BWS"
-  "$SCRIPT_DIR/scripts/jackett-bootstrap.sh"
-fi
+run_requested_restores

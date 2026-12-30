@@ -39,7 +39,7 @@ credential is sourced from the phillias BWS secret
 The source template contains no secret value. The canary is applied with:
 
 ```bash
-chezmoi --source deploy/chezmoi --destination . apply
+chezmoi --source deploy/chezmoi --destination . apply -- prowlarr
 ```
 
 After rendering, Prowlarr reloads the Definition and the canary is created

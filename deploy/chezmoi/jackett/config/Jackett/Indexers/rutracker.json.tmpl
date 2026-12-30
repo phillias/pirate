@@ -9,13 +9,13 @@
     "id": "username",
     "type": "inputstring",
     "name": "Username",
-    "value": "{{ (bitwardenSecrets "81550f33-f1b3-4601-8b79-b52f01813f55").value }}"
+    "value": {{ (bitwardenSecrets "81550f33-f1b3-4601-8b79-b52f01813f55").value | toJson }}
   },
   {
     "id": "password",
     "type": "inputstring",
     "name": "Password",
-    "value": "{{ (bitwardenSecrets "4470cc19-a28b-4c5f-a3fa-b52f01813f98").value }}"
+    "value": {{ (bitwardenSecrets "4470cc19-a28b-4c5f-a3fa-b52f01813f98").value | toJson }}
   },
   {
     "id": "captchatext",
