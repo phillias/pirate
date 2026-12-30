@@ -1,0 +1,7 @@
+time="2026-12-30T01:13:42Z" level=warning msg="The \"HTTP_CONTROL_SERVER_AUTH\" variable is not set. Defaulting to a blank string."
+time="2026-12-30T01:13:42Z" level=warning msg="The \"SHADOWSOCKS_PASSWORD\" variable is not set. Defaulting to a blank string."
+time="2026-12-30T01:13:42Z" level=warning msg="The \"WIREGUARD_PRIVATE_KEY\" variable is not set. Defaulting to a blank string."
+time="2026-12-30T01:13:42Z" level=warning msg="The \"AIOS_SECRET_KEY\" variable is not set. Defaulting to a blank string."
+time="2026-12-30T01:13:42Z" level=warning msg="The \"AIOS_ADDON_PASSWORD\" variable is not set. Defaulting to a blank string."
+ Container prowlarr  Creating
+Error response from daemon: Conflict. The container name "/prowlarr" is already in use by container "e83688f68cc6f6303b851c6731b65360e22988d880469ed9bc304c6b34eda26d". You have to remove (or rename) that container to be able to reuse that name.

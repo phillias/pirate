@@ -1,0 +1,34 @@
+chezmoi: warning: config file template has changed, run chezmoi init to regenerate config file
+[1;33m[!] Prowlarr registration failed for 0Magnet (HTTP 400)[0m
+[1;33m[!] Prowlarr registration failed for 1337x (HTTP 400)[0m
+[1;33m[!] Prowlarr registration failed for AniSource (HTTP 400)[0m
+[1;33m[!] Prowlarr registration failed for BitRu (HTTP 500)[0m
+[1;33m[!] Prowlarr registration failed for BitSearch (HTTP 500)[0m
+[1;33m[!] Prowlarr registration failed for BlueRoms (HTTP 500)[0m
+[1;33m[!] Prowlarr registration failed for BT.etree (HTTP 400)[0m
+[1;33m[!] Prowlarr registration failed for BTdirectory (HTTP 400)[0m
+[1;33m[!] Prowlarr registration failed for btstate (HTTP 500)[0m
+[1;33m[!] Prowlarr registration failed for DaMagNet (HTTP 400)[0m
+[1;33m[!] Prowlarr registration failed for EBookBay (HTTP 400)[0m
+[1;33m[!] Prowlarr registration failed for EZTV (HTTP 500)[0m
+[1;33m[!] Prowlarr registration failed for Free JAV Torrent (HTTP 400)[0m
+[1;33m[!] Prowlarr registration failed for Magnet Cat (HTTP 400)[0m
+[1;33m[!] Prowlarr registration failed for Magnetz (HTTP 500)[0m
+[1;33m[!] Prowlarr registration failed for OneJAV (HTTP 400)[0m
+[1;33m[!] Prowlarr registration failed for PornRips (HTTP 400)[0m
+[1;33m[!] Prowlarr registration failed for Sexy-Pics (HTTP 400)[0m
+[1;33m[!] Prowlarr registration failed for SkidrowRepack (HTTP 400)[0m
+[1;33m[!] Prowlarr registration failed for The Pirate Bay (HTTP 400)[0m
+[1;33m[!] Prowlarr registration failed for Torrent Downloads (HTTP 400)[0m
+[1;33m[!] Prowlarr registration failed for TorrentKitty (HTTP 400)[0m
+[1;33m[!] Prowlarr registration failed for TorrentProject2 (HTTP 500)[0m
+[1;33m[!] Prowlarr registration failed for TorrentsCSV (HTTP 400)[0m
+[1;33m[!] Prowlarr registration failed for Uindex (HTTP 400)[0m
+[1;33m[!] Prowlarr registration failed for XXXClub (HTTP 400)[0m
+[1;33m[!] Prowlarr registration failed for altHUB (HTTP 400)[0m
+[1;33m[!] Prowlarr registration failed for RoTorrent (API) (HTTP 400)[0m
+[1;33m[!] Prowlarr registration failed for RuTracker.org (HTTP 400)[0m
+[1;33m[!] Prowlarr registration failed for seedpool (API) (HTTP 400)[0m
+[1;33m[!] Prowlarr registration failed for SpeedApp.io (HTTP 400)[0m
+[1;33m[!] Prowlarr registration failed for UsenetCrawler (HTTP 400)[0m
+[0;32m[+] Prowlarr bootstrap complete: total=28 registered=27 skipped=1 failed=32[0m

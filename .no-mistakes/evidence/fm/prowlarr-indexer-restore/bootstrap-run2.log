@@ -1,0 +1,3 @@
+chezmoi: warning: config file template has changed, run chezmoi init to regenerate config file
+prowlarr/config/indexers/althub.json has changed since chezmoi last wrote it?
+chezmoi: prowlarr/config/indexers/althub.json: could not open a new TTY: open /dev/tty: no such device or address
