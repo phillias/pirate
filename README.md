@@ -3,7 +3,9 @@
 This repository contains the Pirate media suite and its greenfield deployment
 entry point, `greenfield.sh`. The script provisions a fresh installation,
 while `setup.sh` renders service configuration from the repository templates
-and BWS `PIRATE_*` secrets. See `AGENTS.md` for deployment architecture and
+and BWS `PIRATE_*` secrets. Secret values are stored as **plaintext**
+credentials — `setup.sh` derives any service-side password hashes at
+render time. See `AGENTS.md` for deployment architecture and
 operational details.
 
 ## For pirating media.  Movies, Series, ebooks, audiobooks

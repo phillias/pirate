@@ -35,6 +35,11 @@ the summary; those skills are authoritative.
   removed. Exception: per-node shared-DB URIs use the fleet
   `SELFHOST_<SVC>_*__<node>` convention (see §9). Warp registration
   state lives in the gitignored `./warp` bind mount.
+  Values must be stored as **plaintext** credentials: `setup.sh`
+  derives service-side hashes itself at render time (Jackett
+  `AdminPassword` = SHA512 of UTF-16LE `password + API key`; Shelfmark
+  = Werkzeug scrypt). A pre-hashed value stored in BWS makes
+  login-by-vault-value impossible — the login form re-hashes input.
 - Startup order: run `./setup.sh` first (renders all configs from BWS);
   then selfhost MariaDB before grimmory (cross-stack, see §7);
   `warp` before `warpbyparr`.
