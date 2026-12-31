@@ -1,0 +1,28 @@
+{
+  "global_agent": [
+    "claude",
+    "codex",
+    "antigravity",
+    "grok",
+    "opencode"
+  ],
+  "subscription_first_expected": [
+    "claude",
+    "codex",
+    "antigravity",
+    "grok",
+    "opencode"
+  ],
+  "base_resolved_agent": "pi",
+  "base_resolved_disable_project_settings": true,
+  "target_resolved_agent": [
+    "claude",
+    "codex",
+    "antigravity",
+    "grok",
+    "opencode"
+  ],
+  "target_resolved_disable_project_settings": false,
+  "failures": [],
+  "passed": true
+}

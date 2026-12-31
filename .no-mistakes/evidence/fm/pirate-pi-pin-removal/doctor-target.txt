@@ -1,0 +1,27 @@
+  System
+  ✓ git             git version 2.43.0
+  ✓ gh              ok
+  – az              not found (optional, needed for Azure DevOps PR/CI)
+  – origin          not found (optional, needed for Cursor Origin PR/CI)
+  ✓ data directory  ~/.no-mistakes
+  ✓ database        ok
+  ✓ daemon          running
+
+  Agents
+  ✓ claude          ~/.local/share/mise/installs/npm-anthropic-ai-claude-code/2.1.296/bin/claude
+  ✓ codex           ~/.local/share/mise/installs/npm-openai-codex/0.153.4/bin/codex
+  ✓ grok            ~/.local/share/mise/installs/npm-xai-official-grok/1.0.13/bin/grok
+  – rovodev         not found
+  ✓ opencode        ~/.local/share/mise/installs/opencode/1.19.0/opencode
+  ✓ pi              ~/.local/share/mise/installs/npm-earendil-works-pi-coding-agent/0.84.2/bin/pi
+  – copilot         not found
+  ✓ antigravity     ~/.local/bin/agy
+  – acpx            not found
+  – cursor          not found (cursor-agent, acpx)
+  – devin           not found (devin, acpx)
+
+  Forge profiles
+  ✗ forge github.com/masculinecache  forge profile "github.com/masculinecache": gh_user "masculinecache" has no token for GitHub host "github.com" (no oauth token found for github.com account masculinecache); sign it in with gh auth login, it is never replaced by the active account
+  ✓ gate validation  claude is runnable
+
+  some checks failed
